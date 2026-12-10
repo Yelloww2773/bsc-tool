@@ -1,0 +1,2024 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "bsc-kit/schema.json/4.0",
+ "title": "BSC-Kit · Werkschema (Kapitel, Abschnitte, Bausteine)",
+ "description": "Kapitel statt Provinz, Abschnitt statt Kachel, Blockfolge statt Bausteinen. Inline: **Fachbegriff**, *Latein*, [[B2]] Abschnittsverweis, ^[Randbeleg] mit @Sigle (Fundstelle) für Quellen, {{abb:id}} und {{tab:id}} für Abbildungs- und Tabellenverweise. Rollen als Farbschlüssel, Prüfdimensionen je Abschnitt, Diagramme (Fluss, BPMN), Merkband, Zitat, Kapitelabschluss.",
+ "type": "object",
+ "required": [
+  "standard",
+  "meta",
+  "modul",
+  "quellen",
+  "kapitel"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "const": "4.0"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "titel",
+    "untertitel",
+    "version",
+    "stand"
+   ],
+   "properties": {
+    "titel": {
+     "type": "string"
+    },
+    "kurz": {
+     "type": "string"
+    },
+    "untertitel": {
+     "type": "string"
+    },
+    "reihe": {
+     "type": "string"
+    },
+    "lehrveranstaltung": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "stand": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}$"
+    },
+    "urheber": {
+     "not": {},
+     "description": "BSC-Kit: nicht zulässig; Werke sind anonym"
+    },
+    "ohne_urheber": {
+     "type": "boolean",
+     "description": "BSC-Kit: ohne Wirkung, Werke sind stets anonym"
+    },
+    "baende": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 9,
+     "description": "4.0.1: Großband. Je Band eine vereinigte Terra; Kapitelcodes tragen die Bandziffer voran (1A … 8G, Repetitorium des Bandes 1L), Abschnittscodes ebenso (3B2). Erzeugt mit grossband.py",
+     "items": {
+      "type": "object",
+      "required": [
+       "code",
+       "nr",
+       "titel",
+       "untertitel",
+       "farbe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string",
+        "pattern": "^[1-9]$"
+       },
+       "nr": {
+        "type": "string"
+       },
+       "titel": {
+        "type": "string"
+       },
+       "untertitel": {
+        "type": "string"
+       },
+       "kurz": {
+        "type": "string"
+       },
+       "lehrveranstaltung": {
+        "type": "string"
+       },
+       "farbe": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*$",
+        "description": "Name aus der Provinzpalette oder aus meta.palette"
+       },
+       "version": {
+        "type": "string"
+       },
+       "stand": {
+        "type": "string"
+       },
+       "motto": {
+        "type": "object",
+        "required": [
+         "lat",
+         "de",
+         "stelle"
+        ],
+        "properties": {
+         "lat": {
+          "type": "string"
+         },
+         "de": {
+          "type": "string"
+         },
+         "stelle": {
+          "type": "string"
+         }
+        }
+       },
+       "pruefdimensionen": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Prüfdimensionen des Bandes (Ausgewogenheit je Band); ohne Angabe die des Moduls"
+       }
+      }
+     }
+    },
+    "ort": {
+     "type": "string"
+    },
+    "probesatz": {
+     "type": "string"
+    },
+    "provinzen": {
+     "type": "array",
+     "description": "Provinzregister der ganzen Terra (Titelseite, Daumenregister); im Probesatz auch Provinzen ohne Inhalt",
+     "items": {
+      "type": "object",
+      "required": [
+       "code",
+       "nr",
+       "name_de",
+       "farbe"
+      ],
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "nr": {
+        "type": "string"
+       },
+       "name_de": {
+        "type": "string"
+       },
+       "farbe": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "farbschema": {
+     "enum": [
+      "nacht",
+      "bordeaux",
+      "tanne",
+      "graphit"
+     ]
+    },
+    "titelseite": {
+     "enum": [
+      "band",
+      "einband",
+      "karte",
+      "klassisch",
+      "studienbuch",
+      "grundriss",
+      "handbuch",
+      "kurzlehrbuch",
+      "leinen",
+      "halbleinen",
+      "umschlag",
+      "relief",
+      "relief-halbleinen",
+      "relief-umschlag",
+      "band-relief",
+      "band-bezug",
+      "band-rahmen",
+      "gradnetz"
+     ],
+     "description": "Gestaltung der Titelseite; Standard band-relief (seit 4.0), band ist die Fassung von Kit 3.7; gradnetz (4.0.1): Kartennetz mit Gradleiste, Titelblock als Legende, Farbe meta.umschlagfarbe BSC-Kit: Standard gradnetz."
+    },
+    "umschlagfarbe": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$",
+     "description": "4.0.1: Grundfarbe der Titelseite gradnetz (Standard #0E4438, Bildschirmnäherung von RAL 6005 Moosgrün)"
+    },
+    "grundton": {
+     "enum": [
+      "warm",
+      "gruen-weiss"
+     ],
+     "description": "BSC-Kit: Standard gruen-weiss (weißes Papier, grün getönte Flächen); warm ist der Pergamentton des Terra-Kits"
+    },
+    "palette": {
+     "type": "object",
+     "description": "4.0.1: eigene oder ersetzte Farben der Provinzpalette für dieses Werk (Bänder, Rollen, Provinzen); Name in Kleinbuchstaben",
+     "propertyNames": {
+      "pattern": "^[a-z][a-z0-9]*$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "dunkel",
+       "hell"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "dunkel": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+       },
+       "hell": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+       },
+       "ral": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "titel_stil": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "terra-kursiv",
+       "band-hoch",
+       "band-schmal",
+       "band-unten",
+       "relief-dicht",
+       "relief-papier",
+       "papier-weiss",
+       "fussband",
+       "relief-blind",
+       "relief-weit",
+       "relief-kraeftig",
+       "papier-bronze",
+       "papier-deutlich",
+       "papier-praegung",
+       "papier-zaehl",
+       "ohne-fileten",
+       "papier-hell"
+      ]
+     },
+     "description": "Abwandlungen der Titelseiten band-relief, band-bezug, band-rahmen"
+    },
+    "typ": {
+     "enum": [
+      "werk",
+      "referenz"
+     ],
+     "description": "referenz: Musterwerk des Kits mit Abdeckungsprüfung; Standard werk"
+    },
+    "ohne_generiert": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "LF",
+       "LQ",
+       "LV",
+       "LS",
+       "LA"
+      ]
+     },
+     "uniqueItems": true,
+     "description": "4.0.1: generierte Teile des Repetitoriums, die nicht gesetzt werden (Klausurfallen, Quellenkritik, Lexicon, Selbsttest, Änderungsprotokoll); die Daten bleiben im Werk."
+    },
+    "glossar_titel": {
+     "type": "string",
+     "minLength": 3,
+     "description": "BSC-Kit: Titel des Glossariums zum Atlas (glossar.py), lateinisch, etwa „Glossarium Atlantis“"
+    },
+    "glossar_motto": {
+     "type": "object",
+     "required": [
+      "lat",
+      "de",
+      "stelle"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "lat": {
+       "type": "string"
+      },
+      "de": {
+       "type": "string"
+      },
+      "stelle": {
+       "type": "string"
+      }
+     },
+     "description": "BSC-Kit: Motto auf dem Umschlag des Glossariums (Original, Übersetzung, Fundstelle)"
+    }
+   }
+  },
+  "modul": {
+   "type": "object",
+   "required": [
+    "domaene",
+    "zitierstil"
+   ],
+   "properties": {
+    "domaene": {
+     "enum": [
+      "recht",
+      "wirtschaft",
+      "gemischt",
+      "sonstige"
+     ]
+    },
+    "zitierstil": {
+     "enum": [
+      "AZR",
+      "APA7"
+     ]
+    },
+    "primaerquelle": {
+     "type": "string"
+    },
+    "sekundaerquelle": {
+     "type": "string"
+    },
+    "stand_art": {
+     "type": "string"
+    },
+    "pruefdimensionen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "anker": {
+     "type": "string"
+    }
+   }
+  },
+  "quellen": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "kurz"
+    ],
+    "properties": {
+     "kurz": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Kurzzitat, eindeutig; erscheint im Quellenverzeichnis"
+     },
+     "fn": {
+      "type": "string",
+      "description": "Kurzform (AZR) bzw. Kurzbeleg (APA); im Buchsatz Grundlage des Quellenverzeichnisses"
+     },
+     "voll": {
+      "type": "string"
+     },
+     "gattung": {
+      "enum": [
+       "literatur",
+       "beitrag",
+       "kommentar",
+       "aufsatz",
+       "lv",
+       "daten",
+       "online",
+       "norm",
+       "entscheidung",
+       "materialien"
+      ]
+     },
+     "rand": {
+      "type": "string",
+      "maxLength": 14,
+      "description": "Randsigle im Randbeleg (Autor oder Sigle); fehlt sie, gilt kurz"
+     },
+     "sigle": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9ÄÖÜäöü]+$",
+      "description": "Schlüssel für Randbelege (@Sigle in ^[…]); fehlt sie, gilt kurz, sofern es nur aus Buchstaben und Ziffern besteht"
+     }
+    },
+    "anyOf": [
+     {
+      "required": [
+       "voll"
+      ]
+     },
+     {
+      "required": [
+       "gattung"
+      ]
+     }
+    ]
+   }
+  },
+  "kapitel": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/kapitel"
+   }
+  },
+  "rollen": {
+   "type": "object",
+   "description": "Farbschlüssel des Werks: Rolle → Name und Kit-Farbe; Diagramme, Zeitstrahl, Merkband und Vergleich färben nach Rolle",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "farbe"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "farbe": {
+      "enum": [
+       "indigo",
+       "petrol",
+       "moos",
+       "bronze",
+       "terrakotta",
+       "wein",
+       "pflaume",
+       "grau",
+       "tinte",
+       "jade"
+      ]
+     }
+    }
+   }
+  },
+  "personen": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "suche",
+     "rolle",
+     "funktion"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "suche": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rolle": {
+      "type": "string"
+     },
+     "funktion": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "abkuerzungen": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "quellenkritik": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "quelle",
+     "befund",
+     "richtig",
+     "abschnitt"
+    ],
+    "properties": {
+     "quelle": {
+      "type": "string"
+     },
+     "befund": {
+      "type": "string"
+     },
+     "richtig": {
+      "type": "string"
+     },
+     "abschnitt": {
+      "type": "string",
+      "pattern": "^[1-9]?[A-GL][1-9][0-9]?$"
+     }
+    }
+   }
+  },
+  "motto": {
+   "type": "object",
+   "required": [
+    "lat",
+    "de",
+    "stelle"
+   ],
+   "properties": {
+    "lat": {
+     "type": "string"
+    },
+    "de": {
+     "type": "string"
+    },
+    "stelle": {
+     "type": "string"
+    }
+   }
+  },
+  "lexicon": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "begriff",
+     "bedeutung",
+     "abschnitt"
+    ],
+    "properties": {
+     "begriff": {
+      "type": "string"
+     },
+     "bedeutung": {
+      "type": "string"
+     },
+     "abschnitt": {
+      "type": "string",
+      "pattern": "^[1-9]?[A-GL][1-9][0-9]?$"
+     },
+     "sprache": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "repetitorium": {
+   "type": "object",
+   "required": [
+    "nr",
+    "code",
+    "name_lat",
+    "name_de",
+    "leitfrage",
+    "kompakt"
+   ],
+   "properties": {
+    "nr": {
+     "type": "string"
+    },
+    "code": {
+     "const": "L"
+    },
+    "name_lat": {
+     "type": "string"
+    },
+    "name_de": {
+     "type": "string"
+    },
+    "leitfrage": {
+     "type": "string"
+    },
+    "kompakt": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "string"
+     }
+    },
+    "abschnitte": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/abschnitt"
+     },
+     "description": "4.0: eigene Abschnitte des Repetitoriums (L1 …) vor den generierten Teilen"
+    }
+   }
+  },
+  "aenderungen": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "datum",
+     "text"
+    ],
+    "properties": {
+     "version": {
+      "type": "string"
+     },
+     "datum": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "kapitel": {
+   "type": "object",
+   "required": [
+    "abschnitte",
+    "code",
+    "einleitung",
+    "kompakt",
+    "leitfrage",
+    "name_de",
+    "nr"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^[1-9]?[A-GL]$"
+    },
+    "nr": {
+     "type": "string"
+    },
+    "name_lat": {
+     "type": "string"
+    },
+    "name_de": {
+     "type": "string"
+    },
+    "leitfrage": {
+     "type": "string"
+    },
+    "einleitung": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/text"
+       },
+       {
+        "$ref": "#/$defs/block"
+       }
+      ]
+     },
+     "description": "Pflicht: Anschluss an das vorige Kapitel und Wegweiser; darf eine Übersichtsabbildung enthalten"
+    },
+    "abschnitte": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/abschnitt"
+     }
+    },
+    "kontrollfragen": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "frage",
+       "antwort",
+       "abschnitt"
+      ],
+      "properties": {
+       "frage": {
+        "$ref": "#/$defs/text"
+       },
+       "antwort": {
+        "$ref": "#/$defs/text"
+       },
+       "abschnitt": {
+        "type": "string",
+        "pattern": "^[1-9]?[A-GL][1-9][0-9]?$"
+       }
+      }
+     }
+    },
+    "abschluss": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/block"
+     },
+     "description": "„Auf einen Blick“ am Kapitelende, vor Kernaussagen und Kontrollfragen"
+    },
+    "kompakt": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 6,
+     "items": {
+      "type": "string"
+     },
+     "description": "„In 60 Sekunden“ im Provinzkopf (wie bisher)"
+    },
+    "anker": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "seiten": {
+     "type": "string"
+    }
+   }
+  },
+  "abschnitt": {
+   "type": "object",
+   "required": [
+    "code",
+    "titel",
+    "bloecke"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^[1-9]?[A-GL][1-9][0-9]?$",
+     "description": "stabil, nie umnummerieren (früher Kachelcode)"
+    },
+    "titel": {
+     "type": "string"
+    },
+    "anker": {
+     "type": "string"
+    },
+    "quellen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "bloecke": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/block"
+     }
+    },
+    "dimensionen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Prüfdimensionen des Moduls, denen der Abschnitt dient"
+    },
+    "fundstelle": {
+     "type": "string",
+     "description": "Seiten-, Rz- oder Folienangabe im Abschnittskopf (früher kachel.seite)"
+    },
+    "wichtig": {
+     "type": "boolean",
+     "description": "Schlüssel am Abschnittskopf (ersetzt die Relevanzmarken von 3.x); sparsam, höchstens ein Drittel der Abschnitte"
+    }
+   }
+  },
+  "block": {
+   "type": "object",
+   "required": [
+    "typ"
+   ],
+   "properties": {
+    "typ": {
+     "enum": [
+      "absatz",
+      "kernsatz",
+      "spitzmarke",
+      "aufzaehlung",
+      "tabelle",
+      "abbildung",
+      "fallbeispiel",
+      "merkband",
+      "zitat",
+      "steckbrief",
+      "glossar",
+      "akteure",
+      "latinum",
+      "definition",
+      "kern",
+      "formel",
+      "rechenweg"
+     ]
+    },
+    "wichtig": {
+     "type": "boolean",
+     "description": "Schlüssel am linken Rand (Einbettungen: im Titel); sparsam, höchstens ein Viertel der Bausteine"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "enum": [
+         "absatz",
+         "kernsatz",
+         "definition"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "text": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "spitzmarke"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "art",
+       "text"
+      ],
+      "properties": {
+       "art": {
+        "enum": [
+         "klausurhinweis",
+         "austriacum",
+         "aktualisierung",
+         "luecke",
+         "merke",
+         "feinheit"
+        ]
+       },
+       "norm": {
+        "$ref": "#/$defs/text",
+        "description": "Austriacum: österreichische Norm"
+       },
+       "datum": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Aktualisierung: gilt seit"
+       },
+       "quelle": {
+        "$ref": "#/$defs/text",
+        "description": "Aktualisierung: Fundstelle der Änderung"
+       },
+       "grund": {
+        "$ref": "#/$defs/text",
+        "description": "Lücke: warum sinngemäß ergänzt"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "aufzaehlung"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "punkte"
+      ],
+      "properties": {
+       "nummeriert": {
+        "type": "boolean"
+       },
+       "punkte": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "$ref": "#/$defs/text"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "tabelle"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "id",
+       "titel",
+       "kopf",
+       "zeilen"
+      ],
+      "properties": {
+       "spalten": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "begriff",
+          "text",
+          "stichworte",
+          "zahl"
+         ]
+        }
+       },
+       "aussage": {
+        "type": "string"
+       },
+       "art": {
+        "enum": [
+         "uebersicht",
+         "vergleich"
+        ]
+       },
+       "unterkopf": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "spaltenrollen": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "lesehilfe": {
+        "$ref": "#/$defs/text",
+        "description": "nur bei anspruchsvollen Vergleichstabellen: wie man die Tabelle liest"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "id",
+       "titel",
+       "variante",
+       "nachweis"
+      ],
+      "properties": {
+       "variante": {
+        "enum": [
+         "zeitstrahl",
+         "zeitleiste",
+         "diagramm",
+         "baum",
+         "kurve",
+         "tkonto",
+         "svg",
+         "bild"
+        ]
+       },
+       "lesehilfe": {
+        "$ref": "#/$defs/text",
+        "description": "nur bei anspruchsvollen Grafiken (BPMN, Fluss mit zwei oder mehr Entscheidungen): wie man sie liest; unten angekoppelt"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "fallbeispiel"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "sachverhalt",
+       "loesung"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "merkband"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "titel",
+       "schritte"
+      ],
+      "properties": {
+       "schritte": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "required": [
+          "kopf",
+          "text"
+         ],
+         "properties": {
+          "kopf": {
+           "type": "string"
+          },
+          "text": {
+           "type": "string"
+          },
+          "rolle": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "zitat"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "text",
+       "quelle"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "diagramm"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "required": [
+       "knoten",
+       "kanten"
+      ],
+      "properties": {
+       "stil": {
+        "enum": [
+         "fluss",
+         "bpmn"
+        ]
+       },
+       "knoten": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "art",
+          "zeile"
+         ],
+         "properties": {
+          "art": {
+           "enum": [
+            "start",
+            "ende",
+            "abbruch",
+            "ereignis",
+            "aufgabe",
+            "zustand",
+            "frage",
+            "ergebnis",
+            "notiz"
+           ]
+          }
+         }
+        }
+       },
+       "kanten": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "von",
+          "nach"
+         ],
+         "properties": {
+          "art": {
+           "enum": [
+            "fluss",
+            "nachricht",
+            "bezug"
+           ]
+          },
+          "aus": {
+           "enum": [
+            "oben",
+            "unten",
+            "links",
+            "rechts"
+           ]
+          },
+          "ein": {
+           "enum": [
+            "oben",
+            "unten",
+            "links",
+            "rechts"
+           ]
+          }
+         }
+        }
+       },
+       "lesehilfe": {
+        "$ref": "#/$defs/text",
+        "description": "nur bei anspruchsvollen Grafiken (BPMN, Fluss mit zwei oder mehr Entscheidungen): wie man sie liest; unten angekoppelt"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "steckbrief"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "titel",
+       "rolle",
+       "felder"
+      ],
+      "properties": {
+       "felder": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "glossar"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "titel",
+       "eintraege"
+      ],
+      "properties": {
+       "eintraege": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "latein": {
+        "type": "boolean",
+        "description": "auch die Latinum-Bausteine des ganzen Werks anfügen (Standard: nein)"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "akteure"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "id",
+       "titel"
+      ],
+      "properties": {
+       "kopf": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+         "type": "string"
+        },
+        "description": "Spaltenköpfe (Person, Funktion, Zuordnung); Zuordnung ist die Rolle im Farbschlüssel"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "latinum"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "lat",
+       "de",
+       "stelle"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "kern"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "punkte"
+      ],
+      "properties": {
+       "titel": {
+        "type": "string",
+        "description": "Spitzmarke über der Liste wie in den Kacheln: Inhalt, Kerngehalt, Merkmale …"
+       },
+       "punkte": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/text"
+          },
+          {
+           "type": "object",
+           "required": [
+            "text"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "text": {
+             "$ref": "#/$defs/text"
+            },
+            "wichtig": {
+             "type": "boolean"
+            }
+           }
+          }
+         ]
+        },
+        "description": "„**Fachbegriff:** Erklärung in ein bis drei Sätzen“; ein Gerüstwort als Vorspann wird nicht fett gesetzt"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "formel"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/x_formel"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "rechenweg"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/x_rechenweg"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "kurve"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_kurve"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "tkonto"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_tkonto"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "svg"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_svg"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "baum"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_baum"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "bild"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_bild"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "typ": {
+        "const": "abbildung"
+       },
+       "variante": {
+        "const": "zeitleiste"
+       }
+      },
+      "required": [
+       "variante"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/a_zeitleiste"
+     }
+    }
+   ]
+  },
+  "x_formel": {
+   "required": [
+    "tex"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "tex": {
+     "$ref": "#/$defs/text"
+    },
+    "nummer": {
+     "type": "string",
+     "pattern": "^\\([0-9]+[a-z]?\\)$"
+    },
+    "variablen": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "symbol",
+       "bedeutung"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "symbol": {
+        "$ref": "#/$defs/text"
+       },
+       "bedeutung": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     }
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "x_rechenweg": {
+   "required": [
+    "schritte",
+    "ergebnis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "aufgabe": {
+     "type": "string"
+    },
+    "schritte": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "tex": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "ergebnis": {
+     "$ref": "#/$defs/text"
+    },
+    "probe": {
+     "$ref": "#/$defs/probe"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_kurve": {
+   "required": [
+    "x",
+    "y",
+    "reihen"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "x": {
+     "$ref": "#/$defs/achse"
+    },
+    "y": {
+     "$ref": "#/$defs/achse"
+    },
+    "reihen": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "punkte"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "$ref": "#/$defs/text"
+       },
+       "punkte": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     }
+    },
+    "markierungen": {
+     "type": "array",
+     "maxItems": 4,
+     "description": "Hervorgehobene Punkte (etwa Gleichgewicht, Rechenbeispiel) mit gestrichelten Hilfslinien zu beiden Achsen.",
+     "items": {
+      "type": "object",
+      "required": [
+       "x",
+       "y",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     }
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_tkonto": {
+   "required": [
+    "konten"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "buchungssatz": {
+     "type": "string"
+    },
+    "konten": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "soll",
+       "haben"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "$ref": "#/$defs/text"
+       },
+       "soll": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/buchung"
+        }
+       },
+       "haben": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/buchung"
+        }
+       }
+      }
+     }
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_svg": {
+   "required": [
+    "svg",
+    "beschreibung"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "svg": {
+     "type": "string",
+     "pattern": "^<svg[\\s>]"
+    },
+    "hoehe_mm": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 240
+    },
+    "beschreibung": {
+     "$ref": "#/$defs/text",
+     "description": "Alternativtext; Pflicht (Barrierefreiheit, Anki, Prüfung durch Lesende)"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_baum": {
+   "description": "Organigramm oder Hierarchie (Instanzenzug, Zuständigkeiten, Gliederung eines Begriffs). Das Kit berechnet das Layout; Kanten führen stets vom Elternknoten zum Kind.",
+   "required": [
+    "knoten"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "richtung": {
+     "enum": [
+      "unten",
+      "rechts"
+     ],
+     "description": "unten: Wurzel oben (Standard bis sechs Blätter); rechts: Wurzel links (Standard ab sieben Blättern)"
+    },
+    "knoten": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*$"
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "eltern": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*$",
+        "description": "id des übergeordneten Knotens; fehlt nur bei der Wurzel"
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Beschriftung der Kante vom Elternknoten, etwa „Berufung“"
+       },
+       "art": {
+        "enum": [
+         "normal",
+         "betont",
+         "neben"
+        ],
+        "description": "betont: Provinzfarbe; neben: gestrichelt (etwa außerhalb der Hierarchie)"
+       }
+      }
+     }
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_bild": {
+   "description": "Rasterbild (PNG, JPEG, WebP) mit Pflichtangaben zu Quelle und Lizenz. datei: Pfad relativ zur werk.json; daten: eingebettet als data-URI (python3 bild.py werk.json --einbetten).",
+   "required": [
+    "beschreibung",
+    "quelle",
+    "lizenz"
+   ],
+   "additionalProperties": false,
+   "oneOf": [
+    {
+     "required": [
+      "datei"
+     ]
+    },
+    {
+     "required": [
+      "daten"
+     ]
+    }
+   ],
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "datei": {
+     "type": "string",
+     "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+\\.(png|jpe?g|webp|PNG|JPE?G|WEBP)$"
+    },
+    "daten": {
+     "type": "string",
+     "pattern": "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$"
+    },
+    "beschreibung": {
+     "$ref": "#/$defs/text",
+     "description": "Alternativtext; Pflicht"
+    },
+    "quelle": {
+     "$ref": "#/$defs/text",
+     "description": "Herkunft, etwa Kurzzitat und Seite oder „Eigene Aufnahme“"
+    },
+    "lizenz": {
+     "$ref": "#/$defs/text",
+     "description": "etwa „eigenes Werk“, „CC BY 4.0“, „gemeinfrei“, „Zitat (§ 42f UrhG)“, „freies Werk (§ 7 UrhG)“"
+    },
+    "urheber": {
+     "type": "string",
+     "minLength": 1,
+     "description": "bei fremden Werken: Urheberin oder Urheber für die Namensnennung"
+    },
+    "breite": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 100,
+     "description": "Breite in Prozent des Satzspiegels, Standard 100"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "a_zeitleiste": {
+   "required": [
+    "ereignisse"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "typ": true,
+    "variante": true,
+    "titel": {
+     "$ref": "#/$defs/text"
+    },
+    "ereignisse": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "datum",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "datum": {
+        "$ref": "#/$defs/text"
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     }
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "nachweis": {
+     "$ref": "#/$defs/text"
+    },
+    "lesehilfe": {
+     "$ref": "#/$defs/text"
+    },
+    "wichtig": {
+     "type": "boolean"
+    }
+   }
+  },
+  "achse": {
+   "type": "object",
+   "required": [
+    "label"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "$ref": "#/$defs/text"
+    },
+    "einheit": {
+     "type": "string"
+    }
+   }
+  },
+  "buchung": {
+   "type": "object",
+   "required": [
+    "text",
+    "betrag"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "$ref": "#/$defs/text"
+    },
+    "betrag": {
+     "type": "number"
+    }
+   }
+  },
+  "probe": {
+   "type": "object",
+   "required": [
+    "rechnung"
+   ],
+   "additionalProperties": false,
+   "description": "Rechenprobe (3.5): das Kit rechnet jede Zeile dezimal exakt nach; Abweichung ist ein Fehler. Steht neben dem Rechenweg, ändert seine Darstellung nicht.",
+   "properties": {
+    "werte": {
+     "type": "object",
+     "propertyNames": {
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+     },
+     "additionalProperties": {
+      "type": [
+       "number",
+       "string"
+      ]
+     },
+     "description": "Ausgangsgrößen; Dezimalpunkt, etwa {\"i\": \"0.05\"}"
+    },
+    "rechnung": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "ausdruck",
+       "ergebnis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "description": "Zwischenergebnis steht folgenden Zeilen unter diesem Namen zur Verfügung (ungerundet)"
+       },
+       "ausdruck": {
+        "$ref": "#/$defs/text"
+       },
+       "ergebnis": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "stellen": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+       }
+      }
+     }
+    },
+    "stellen": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Nachkommastellen für den Vergleich, Standard 2"
+    },
+    "quelle": {
+     "type": "object",
+     "required": [
+      "kurz",
+      "wert"
+     ],
+     "additionalProperties": false,
+     "description": "Endergebnis laut Quelle; weicht es ab, erzeugt das Kit einen Eintrag der Quellenkritik",
+     "properties": {
+      "kurz": {
+       "$ref": "#/$defs/text"
+      },
+      "wert": {
+       "type": [
+        "number",
+        "string"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

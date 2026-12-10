@@ -1,0 +1,10 @@
+BSC-Kit
+Alle Rechte vorbehalten.
+
+Werkzeug für anonyme Gruppenskripten. Code, Vorlagen und Datenmodelle dürfen innerhalb der Gruppe genutzt werden,
+für die sie bereitgestellt wurden; Weitergabe, Bearbeitung und Veröffentlichung darüber hinaus nur mit Zustimmung
+derjenigen, die das Kit bereitgestellt haben.
+
+Nicht Teil dieses Kits und unter ihren eigenen Lizenzen: die über npm bezogenen Schriften (Cormorant Garamond,
+Spectral, Alegreya Sans, Source Serif 4, Source Sans 3, EB Garamond; SIL Open Font License), KaTeX (MIT-Lizenz)
+und Paged.js (MIT-Lizenz).

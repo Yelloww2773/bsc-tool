@@ -1,0 +1,130 @@
+/* BSC-Kit 4.0.1 · Glossar zum Großband (glossar.py)
+   Feste A4-Blätter ohne Paged.js: glossar.py misst jeden Baustein und verteilt ihn vorab; nichts wird nach dem Satz umbrochen. */
+:root {
+  --f-titel: "Terra Symbole", "Cormorant Garamond", "EB Garamond", Garamond, serif;
+  --f-text: "Terra Symbole", "Spectral", Georgia, serif;
+  --f-ui: "Terra Symbole", "Alegreya Sans", "Helvetica Neue", Arial, sans-serif;
+  --papier: #FFFFFF; --pergament: #EDF3F0; --flaeche: #F0F5F2; --tinte: #17231E; --tinte-2: #44524C; --tinte-3: #75817B;
+  --linie: #D3DDD8; --akzent: #0E4438;
+}
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { font: 400 9.4pt/1.42 var(--f-text); color: var(--tinte); hyphens: manual; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+.mess { position: relative; }
+.mess > div { display: flow-root; }
+
+/* ── Blatt, Satzspiegel, Kopf, Fuß, Reiter ── */
+.blatt { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: var(--papier); }
+.blatt:last-of-type { break-after: auto; }
+.satzspiegel { position: absolute; left: 17mm; right: 17mm; top: 17mm; height: 261mm; overflow: hidden; }
+.kopf, .fuss { position: absolute; left: 17mm; right: 17mm; display: flex; justify-content: space-between; gap: 6mm; font: 400 7.4pt/1.2 var(--f-ui); color: var(--tinte-2); }
+.kopf { top: 9mm; padding-bottom: 1.6mm; border-bottom: 0.4pt solid var(--linie); }
+.kopf b { color: var(--tinte); font-weight: 700; }
+.kopf .r { font-style: italic; text-align: right; }
+.fuss { bottom: 9mm; padding-top: 1.6mm; border-top: 0.4pt solid var(--linie); }
+.reiter { position: absolute; right: 0; width: 8mm; display: flex; align-items: center; justify-content: center; background: var(--p); color: #fff;
+  font: 700 7.4pt/1 var(--f-ui); border-radius: 1.6mm 0 0 1.6mm; }
+
+/* ── Titelzeilen ── */
+.kicker { font: 400 7.6pt/1.2 var(--f-ui); color: var(--tinte-2); }
+h1.ht, .st h1 { margin: 1mm 0 2.2mm; font: 600 30pt/1.05 var(--f-titel); color: var(--tinte); }
+.intro { margin: 0; font: 400 9.4pt/1.45 var(--f-text); }
+.st { padding-bottom: 4mm; }
+.st .intro { padding-bottom: 3mm; border-bottom: 1pt solid var(--tinte); }
+.chip { display: inline-block; padding: 0.9mm 1.8mm; border-radius: 1.4pt; background: var(--p); color: #fff; font: 700 6.6pt/1 var(--f-ui); letter-spacing: 0.04em; white-space: nowrap; }
+
+/* ── Inhalt ── */
+.ilab { display: flex; justify-content: space-between; margin: 5mm 0 2mm; padding-top: 4mm; border-top: 1pt solid var(--tinte);
+  font: 700 7pt var(--f-ui); letter-spacing: 0.18em; text-transform: uppercase; }
+.ilab a { letter-spacing: 0; font-size: 8pt; }
+.ikacheln { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6mm; }
+.ik { display: flex; align-items: center; gap: 2mm; height: 14mm; padding: 0 2.2mm; background: var(--flaeche); border-left: 1.1mm solid var(--p); }
+.ik-l { font: 500 24pt/1 var(--f-titel); color: var(--p); }
+.ik-z { font: 400 6.4pt/1.25 var(--f-ui); color: var(--tinte-2); }
+.ik-z b { display: block; font: 700 7.6pt var(--f-ui); color: var(--tinte); }
+.ik.summe { border-left-color: var(--linie); background: none; }
+.ikarten { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 3mm; }
+.ibk { display: flex; align-items: center; gap: 2.6mm; min-height: 14mm; padding: 1.6mm 2.6mm; background: var(--h); border-left: 1.1mm solid var(--p); }
+.ibk-t { flex: 1; font: 500 12.5pt/1.1 var(--f-titel); color: var(--tinte); }
+.ibk-t i { display: block; margin-top: 0.6mm; font: italic 400 9pt var(--f-titel); color: var(--tinte-2); }
+.ibk-n { text-align: right; font: 400 6.4pt/1.3 var(--f-ui); color: var(--tinte-2); }
+.ibk-n b { display: block; font: 700 7.8pt var(--f-ui); color: var(--tinte); }
+
+/* ── Zum Gebrauch und Abkürzungen ── */
+.zg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; }
+.zg h3, .zg-tk { margin: 3.6mm 0 1.2mm; font: 700 6.8pt var(--f-ui); letter-spacing: 0.18em; text-transform: uppercase; color: var(--tinte); }
+.zg-sp > h3:first-child { margin-top: 1mm; }
+.zg p { margin: 0; text-align: left; font-size: 9.2pt; line-height: 1.5; }
+.anatomie { padding: 2.6mm 3mm 2.2mm; background: #fff; border: 0.5pt solid var(--linie); border-left: 1.1mm solid var(--akzent); }
+.anatomie .ge { padding-bottom: 1.6mm; border-bottom: 0.5pt dashed var(--linie); }
+.an-l { display: flex; flex-wrap: wrap; gap: 0.6mm 4mm; margin-top: 1.4mm; font: 400 6.6pt var(--f-ui); color: var(--tinte-3); }
+.an-l b { color: var(--akzent); }
+.zg-tk { margin-top: 7mm; }
+table.zg-t, table.abk { width: 100%; border-collapse: collapse; }
+.zg-t th, .abk th { padding: 0 0 1.4mm; text-align: left; font: 700 6.4pt var(--f-ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinte-2); border-bottom: 1pt solid var(--tinte); }
+.zg-t td { padding: 2.2mm 0; border-bottom: 0.4pt solid var(--linie); vertical-align: middle; }
+.zg-t .zt { font: 500 12pt var(--f-titel); }
+.zg-t .zu { font: italic 400 10pt var(--f-titel); color: var(--tinte-2); }
+.zg-t .zn, .zg-t th.zn { text-align: right; font: 400 7.6pt var(--f-ui); }
+.abk-sp { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; margin-top: 4mm; align-items: start; }
+.abk td { padding: 1.3mm 2mm 1.3mm 0; border-bottom: 0.4pt solid var(--linie); vertical-align: top; font-size: 8.8pt; line-height: 1.3; }
+.abk td.a { width: 22mm; font: 700 7.8pt/1.45 var(--f-ui); white-space: nowrap; }
+
+/* ── Glossar A–Z ── */
+.seg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; align-items: start; }
+.sp { min-width: 0; }
+.gb { display: flex; align-items: baseline; justify-content: space-between; padding: 5mm 0 2.6mm; }
+.gb.oben { padding-top: 0; }
+.gb-l { flex: 1; padding-bottom: 1mm; border-bottom: 1pt solid var(--tinte); font: 600 25pt/1 var(--f-titel); color: var(--akzent); }
+.gb-n { margin-left: -30mm; font: 700 6.8pt var(--f-ui); color: var(--akzent); }
+.ge { padding-bottom: 2.3mm; break-inside: avoid; }
+.ge-k { display: flex; align-items: baseline; justify-content: space-between; gap: 2mm; }
+.ge-b { font: 600 9.6pt/1.3 var(--f-text); color: var(--tinte); }
+.ge-b em { font-weight: 400; }
+.ge-v { flex: none; font: 400 6.6pt var(--f-ui); color: var(--tinte-2); white-space: nowrap; }
+.ge-v b { font-weight: 700; color: var(--akzent); }
+.ge-d { font: 400 8.9pt/1.38 var(--f-text); text-align: left; }
+
+/* ── Register nach Bänden ── */
+.rb { padding-top: 5mm; }
+.rb.oben { padding-top: 0; }
+.rb-in { display: grid; grid-template-columns: 18mm 1fr auto; grid-template-rows: auto auto; align-items: baseline; column-gap: 3mm;
+  padding: 3mm 4mm; margin-bottom: 3mm; background: var(--h); border-left: 1.4mm solid var(--p); }
+.rb-nr { grid-row: 1; font: 700 6.8pt var(--f-ui); letter-spacing: 0.18em; text-transform: uppercase; color: var(--p); }
+.rb-t { grid-row: 1; grid-column: 2 / 4; font: 600 15pt/1.1 var(--f-titel); color: var(--tinte); }
+.rb-u { grid-row: 2; grid-column: 2; font: italic 400 10.5pt var(--f-titel); color: var(--tinte-2); }
+.rb-z { grid-row: 2; grid-column: 3; font: 400 6.6pt var(--f-ui); color: var(--tinte-2); white-space: nowrap; }
+.rk { display: flex; gap: 2.4mm; padding: 2.6mm 0 1.2mm; margin-bottom: 0.8mm; border-bottom: 0.5pt solid var(--linie); }
+.sp > .rk:first-child { padding-top: 0; }
+.rk-c { flex: none; width: 5mm; font: 700 7.4pt/1.6 var(--f-ui); color: var(--p); }
+.rk-t { font: 600 11pt/1.15 var(--f-titel); color: var(--tinte); }
+.rk-t small { display: block; font: 400 6.4pt/1.4 var(--f-ui); color: var(--tinte-3); }
+.rz { display: flex; align-items: baseline; gap: 0; padding: 0.55mm 0; font: 400 8.6pt/1.3 var(--f-text); }
+.rz-c { flex: none; width: 7.4mm; font: 700 6.6pt var(--f-ui); color: var(--p); }
+.rz-t { min-width: 0; }
+.rz-p { flex: 1; min-width: 4mm; margin: 0 1.2mm; border-bottom: 0.7pt dotted var(--tinte-3); transform: translateY(-0.6mm); }
+.rz-n { flex: none; font: 400 7.6pt var(--f-ui); color: var(--tinte-2); }
+
+/* ── Umschlag „Register“ (Entwurf 4): die Bände als Spalte in der Umschlagfarbe, Titel auf Weiß ── */
+.umschlag { --g: #0E4438; background: #fff; color: var(--g); }
+.u-spalte { position: absolute; left: 0; top: 0; bottom: 0; width: 72mm; box-sizing: border-box; padding: 22mm 10mm 0 14mm; background: var(--g); color: #fff; }
+.u-spalte .ub { display: block; height: 29.5mm; box-sizing: border-box; padding-top: 2.4mm; border-top: 0.5pt solid rgba(255, 255, 255, 0.45); }
+.u-spalte b { display: block; font: 300 22pt/1 "Source Serif 4", var(--f-titel); }
+.u-spalte span { display: block; margin-top: 1.6mm; font: 600 8.6pt/1.2 "Source Sans 3", var(--f-ui); letter-spacing: 0.04em; }
+.u-spalte i { display: block; font: normal 400 7.4pt/1.3 "Source Sans 3", var(--f-ui); opacity: 0.78; }
+.u-reihe { position: absolute; left: 86mm; right: 18mm; top: 22mm; padding-bottom: 2.4mm; border-bottom: 0.8pt solid var(--g);
+  font: 600 7.8pt "Source Sans 3", var(--f-ui); letter-spacing: 0.22em; text-transform: uppercase; }
+.u-kopf { position: absolute; left: 85mm; right: 14mm; top: 56mm; }  /* Titel und Untertitel im Fluss: lange Titel schieben den Untertitel mit */
+h1.u-titel { margin: 0; font: 600 50pt/1.02 "Source Serif 4", var(--f-titel); letter-spacing: -0.012em; }
+.u-unter { margin: 5mm 2mm 0 1mm; font: italic 400 17pt/1.25 "Source Serif 4", var(--f-titel); }
+.u-motto { position: absolute; left: 86mm; right: 20mm; top: 150mm; padding-left: 4mm; border-left: 1.6pt solid var(--g); }
+.u-lat { display: block; font: italic 400 11pt/1.45 "EB Garamond", var(--f-titel); }
+.u-de { display: block; margin-top: 1.6mm; font: 400 8pt/1.4 "Source Sans 3", var(--f-ui); color: #44524C; }
+.u-motto small { display: block; margin-top: 2mm; font: 400 7.4pt "Source Sans 3", var(--f-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.u-fuss { position: absolute; left: 86mm; right: 18mm; bottom: 18mm; display: flex; justify-content: space-between; padding-top: 2.4mm; border-top: 0.8pt solid var(--g);
+  font: 600 7.6pt "Source Sans 3", var(--f-ui); letter-spacing: 0.14em; text-transform: uppercase; }
+.umschlag .deckvermerk { position: absolute; left: 86mm; bottom: 10mm; font: 400 7pt "Source Sans 3", var(--f-ui); color: var(--g); }
+.st.ohne { padding-bottom: 4mm; }
+.st.ohne h1 { margin-bottom: 0; padding-bottom: 2.4mm; border-bottom: 1pt solid var(--tinte); }

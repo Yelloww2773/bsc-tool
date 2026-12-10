@@ -1,0 +1,1653 @@
+{
+  "standard": "3.1",
+  "meta": {
+    "titel": "Terra Exemplaris",
+    "kurz": "EXE",
+    "untertitel": "Referenzwerk des Terra-Standards",
+    "kicker": "Prüfwerk des BSC-Kits: jeder Baustein, jede Schemavariante, jeder Umbruchsonderfall",
+    "version": "0.4",
+    "stand": "2026-10",
+    "typ": "referenz",
+    "urheber": "Gruppe",
+    "reihe": "Lernskripten zur Prüfungsvorbereitung",
+    "ort": "Wien"
+  },
+  "modul": {
+    "domaene": "gemischt",
+    "primaerquelle": "RIS, Bundesrecht konsolidiert (Fassung Oktober 2026)",
+    "sekundaerquelle": "Grabenwarter/Kodek/Pabel/Spitzer, Einführung in die Rechtswissenschaften (WU)",
+    "anker": "Normzitat (Provinz A), Formel mit Gleichungsnummer (Provinz B)",
+    "stand_art": "Rechtsstand",
+    "terminussprache": "Latein",
+    "pruefdimensionen": [
+      "Subsumtion",
+      "Abgrenzung",
+      "Rechnung",
+      "Wirkungsrichtung"
+    ]
+  },
+  "quellen": [
+    {
+      "kurz": "ABGB",
+      "gattung": "norm",
+      "abk": "ABGB",
+      "titel": "Allgemeines bürgerliches Gesetzbuch",
+      "fundstelle": "JGS 1811/946"
+    },
+    {
+      "kurz": "B-VG",
+      "gattung": "norm",
+      "abk": "B-VG",
+      "titel": "Bundes-Verfassungsgesetz",
+      "fundstelle": "BGBl 1930/1 (WV)"
+    },
+    {
+      "kurz": "EMRK",
+      "gattung": "norm",
+      "abk": "EMRK",
+      "titel": "Konvention zum Schutze der Menschenrechte und Grundfreiheiten",
+      "fundstelle": "BGBl 1958/210"
+    },
+    {
+      "kurz": "StGB",
+      "gattung": "norm",
+      "abk": "StGB",
+      "titel": "Strafgesetzbuch",
+      "fundstelle": "BGBl 1974/60"
+    },
+    {
+      "kurz": "UStG",
+      "gattung": "norm",
+      "abk": "UStG",
+      "titel": "Umsatzsteuergesetz 1994",
+      "fundstelle": "BGBl 1994/663"
+    },
+    {
+      "kurz": "F. Bydlinski, Methodenlehre²",
+      "gattung": "literatur",
+      "autoren": [
+        "Bydlinski, F."
+      ],
+      "titel": "Juristische Methodenlehre und Rechtsbegriff",
+      "auflage": 2,
+      "ort": "Wien/New York",
+      "verlag": "Springer",
+      "jahr": "1991"
+    },
+    {
+      "kurz": "Fisher, Interest",
+      "gattung": "literatur",
+      "autoren": [
+        "Fisher, Irving"
+      ],
+      "titel": "The Theory of Interest",
+      "ort": "New York",
+      "verlag": "Macmillan",
+      "jahr": "1930"
+    },
+    {
+      "kurz": "Kelsen, Rechtslehre²",
+      "gattung": "literatur",
+      "autoren": [
+        "Kelsen, Hans"
+      ],
+      "titel": "Reine Rechtslehre",
+      "auflage": 2,
+      "ort": "Wien",
+      "verlag": "Deuticke",
+      "jahr": "1960"
+    },
+    {
+      "kurz": "Kelsen, VVDStRL 5",
+      "gattung": "aufsatz",
+      "autoren": [
+        "Kelsen, Hans"
+      ],
+      "titel": "Wesen und Entwicklung der Staatsgerichtsbarkeit",
+      "in": "VVDStRL",
+      "band": "5",
+      "jahr": "1929",
+      "seiten": "30"
+    },
+    {
+      "kurz": "Kodek in Rummel/Lukas, ABGB⁴",
+      "gattung": "kommentar",
+      "autoren": [
+        "Kodek, Georg"
+      ],
+      "hrsg": [
+        "Rummel, Peter",
+        "Lukas, Meinhard"
+      ],
+      "in": "ABGB",
+      "auflage": 4,
+      "fundstelle": "§§ 6, 7",
+      "jahr": "2015"
+    },
+    {
+      "kurz": "Merkl, Prolegomena",
+      "gattung": "beitrag",
+      "autoren": [
+        "Merkl, Adolf"
+      ],
+      "titel": "Prolegomena einer Theorie des rechtlichen Stufenbaues",
+      "hrsg": [
+        "Verdross, Alfred"
+      ],
+      "in": "Gesellschaft, Staat und Recht. Untersuchungen zur Reinen Rechtslehre",
+      "ort": "Wien",
+      "verlag": "Springer",
+      "jahr": "1931",
+      "seiten": "252"
+    },
+    {
+      "kurz": "RIS",
+      "gattung": "online",
+      "institution": "Bundeskanzleramt",
+      "titel": "Rechtsinformationssystem des Bundes, Bundesrecht konsolidiert",
+      "url": "https://www.ris.bka.gv.at",
+      "abruf": "2026-10-15"
+    },
+    {
+      "kurz": "GKPS",
+      "voll": "Grabenwarter/Kodek/Pabel/Spitzer, Einführung in die Rechtswissenschaften (WU)"
+    }
+  ],
+  "motto": {
+    "lat": "Festina lente.",
+    "de": "Eile mit Weile.",
+    "stelle": "Sueton, Divus Augustus 25,4 (dort griechisch: σπεῦδε βραδέως)"
+  },
+  "provinzen": [
+    {
+      "nr": "I",
+      "code": "A",
+      "name_lat": "Provincia Interpretationis",
+      "name_de": "Auslegung und Lückenfüllung",
+      "leitfrage": "Wie gewinne ich aus dem Gesetzestext den Obersatz, und was tue ich, wenn der Text schweigt?",
+      "kompakt": [
+        "Auslegung ermittelt den Sinn einer Norm innerhalb des möglichen Wortsinns (§ 6 ABGB).",
+        "Der Kanon kennt vier Methoden: grammatikalisch, systematisch, historisch und teleologisch.",
+        "Jenseits des Wortsinns beginnt die Rechtsfortbildung durch Analogie oder teleologische Reduktion (§ 7 ABGB).",
+        "Analogie setzt eine planwidrige Lücke voraus; fehlt die Planwidrigkeit, ist der Umkehrschluss geboten.",
+        "Im Strafrecht ist Analogie zulasten des Täters verboten (§ 1 StGB, Art 7 EMRK)."
+      ],
+      "anker": [
+        "§§ 6, 7 ABGB",
+        "§ 1 StGB",
+        "Art 7 EMRK",
+        "Art 22a B-VG"
+      ],
+      "seiten": "Referenz",
+      "kacheln": [
+        {
+          "code": "A1",
+          "titel": "Grundnorm der Auslegung",
+          "anker": "§ 6 ABGB",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "ABGB",
+            "F. Bydlinski, Methodenlehre²",
+            "Kodek in Rummel/Lukas, ABGB⁴"
+          ],
+          "test": "Definition mit Normwortlaut, Kern, Merke, Feinheit, Latinum, Textmarker, interner Verweis",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Auslegung ist die Ermittlung des Sinngehalts einer Norm innerhalb ihres möglichen Wortsinns. § 6 ABGB nennt die Auslegungsmittel in einem einzigen Satz.",
+              "zitat": {
+                "text": "Einem Gesetze darf in der Anwendung kein anderer Verstand beygelegt werden, als welcher aus der eigenthümlichen Bedeutung der Worte in ihrem Zusammenhange und aus der klaren Absicht des Gesetzgebers hervorleuchtet.",
+                "quelle": "§ 6 ABGB (RIS)"
+              }
+            },
+            {
+              "typ": "kern",
+              "titel": "Im Wortlaut angelegte Methoden",
+              "punkte": [
+                "**Bedeutung der Worte** → grammatikalische Auslegung",
+                "**in ihrem Zusammenhange** → systematische Auslegung",
+                "**Absicht des Gesetzgebers** → historische und teleologische Auslegung"
+              ]
+            },
+            {
+              "typ": "merke",
+              "text": "Der mögliche Wortsinn ist die Grenze zwischen Auslegung (§ 6 ABGB) und Rechtsfortbildung (§ 7 ABGB); zur Abgrenzung im Einzelnen [[A3]]."
+            },
+            {
+              "typ": "feinheit",
+              "text": "§ 6 ABGB gilt nach stRsp uneingeschränkt auch im öffentlichen Recht (VwGH 14.5.1992, 92/16/0015). Eine **starre Rangfolge** der Methoden legt er nicht fest; ob der Wille des historischen Gesetzgebers (subjektive Theorie) oder der heutige Sinn der Norm (objektive Theorie) maßgeblich ist, entscheiden Lehre und Rsp, die beide Ansätze überwiegend verbinden."
+            },
+            {
+              "typ": "latinum",
+              "lat": "Scire leges non hoc est verba earum tenere, sed vim ac potestatem.",
+              "de": "Gesetze kennen heißt nicht, ihre Worte festzuhalten, sondern ihren Sinn und ihre Tragweite.",
+              "stelle": "Celsus, D. 1,3,17"
+            }
+          ],
+          "kernfakten": [
+            "Nach **§ 6 ABGB** bestimmen **Wortsinn**, **Zusammenhang** und **Absicht des Gesetzgebers** den Sinn einer Norm; der mögliche Wortsinn ist die **Grenze** der Auslegung."
+          ],
+          "merkhilfe": "Wort · Zusammenhang · Absicht"
+        },
+        {
+          "code": "A2",
+          "titel": "Analogie und Lückenfüllung",
+          "anker": "§ 7 ABGB",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "ABGB",
+            "StGB",
+            "EMRK",
+            "F. Bydlinski, Methodenlehre²",
+            "Kodek in Rummel/Lukas, ABGB⁴"
+          ],
+          "test": "Flussdiagramm mit Verzweigung und Sperre, Klausurfalle",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Analogie überträgt die Rechtsfolge einer Norm auf einen gesetzlich nicht geregelten, aber wertungsmäßig gleichen Sachverhalt. Voraussetzung ist eine planwidrige Lücke.",
+              "zitat": {
+                "text": "Läßt sich ein Rechtsfall weder aus den Worten, noch aus dem natürlichen Sinne eines Gesetzes entscheiden, so muß auf ähnliche, in den Gesetzen bestimmt entschiedene Fälle, und auf die Gründe anderer damit verwandten Gesetze Rücksicht genommen werden. Bleibt der Rechtsfall noch zweifelhaft; so muß solcher mit Hinsicht auf die sorgfältig gesammelten und reiflich erwogenen Umstände nach den natürlichen Rechtsgrundsätzen entschieden werden.",
+                "quelle": "§ 7 ABGB (RIS)"
+              }
+            },
+            {
+              "typ": "kern",
+              "titel": "Stufen des § 7 ABGB",
+              "punkte": [
+                "**Gesetzesanalogie** (Einzelanalogie): Rückgriff auf eine einzelne ähnliche Norm",
+                "**Rechtsanalogie** (Gesamtanalogie): Rückgriff auf den Grundgedanken mehrerer verwandter Normen",
+                "**natürliche Rechtsgrundsätze**: letzte Stufe, wenn der Fall weiterhin zweifelhaft bleibt"
+              ]
+            },
+            {
+              "typ": "schema",
+              "variante": "fluss",
+              "titel": "Prüfschema Lückenfüllung",
+              "knoten": [
+                {
+                  "id": "s",
+                  "text": "Sachverhalt S, Norm N",
+                  "zeile": 1,
+                  "spalte": 2,
+                  "art": "start"
+                },
+                {
+                  "id": "f1",
+                  "text": "Erfasst der mögliche Wortsinn von N den Fall S?",
+                  "zeile": 2,
+                  "spalte": 2,
+                  "art": "frage"
+                },
+                {
+                  "id": "e1",
+                  "text": "Auslegung, § 6 ABGB",
+                  "zeile": 3,
+                  "spalte": 1,
+                  "art": "ergebnis"
+                },
+                {
+                  "id": "f2",
+                  "text": "Planwidrige Lücke?",
+                  "zeile": 3,
+                  "spalte": 3,
+                  "art": "frage"
+                },
+                {
+                  "id": "f3",
+                  "text": "Strafrecht und Analogie zulasten des Täters?",
+                  "zeile": 4,
+                  "spalte": 2,
+                  "art": "frage"
+                },
+                {
+                  "id": "e2",
+                  "text": "Umkehrschluss: N gilt nicht",
+                  "zeile": 4,
+                  "spalte": 4,
+                  "art": "ergebnis"
+                },
+                {
+                  "id": "e3",
+                  "text": "Analogieverbot, § 1 StGB, Art 7 EMRK",
+                  "zeile": 5,
+                  "spalte": 1,
+                  "art": "sperre"
+                },
+                {
+                  "id": "e4",
+                  "text": "Analogie, § 7 ABGB",
+                  "zeile": 5,
+                  "spalte": 3,
+                  "art": "ergebnis"
+                }
+              ],
+              "kanten": [
+                {
+                  "von": "s",
+                  "nach": "f1"
+                },
+                {
+                  "von": "f1",
+                  "nach": "e1",
+                  "label": "ja"
+                },
+                {
+                  "von": "f1",
+                  "nach": "f2",
+                  "label": "nein"
+                },
+                {
+                  "von": "f2",
+                  "nach": "e2",
+                  "label": "nein"
+                },
+                {
+                  "von": "f2",
+                  "nach": "f3",
+                  "label": "ja"
+                },
+                {
+                  "von": "f3",
+                  "nach": "e3",
+                  "label": "ja"
+                },
+                {
+                  "von": "f3",
+                  "nach": "e4",
+                  "label": "nein"
+                }
+              ]
+            },
+            {
+              "typ": "klausurfalle",
+              "text": "Das strafrechtliche Analogieverbot gilt nur zulasten des Täters (in malam partem). Analogie zu seinen Gunsten (in bonam partem) ist nach hM zulässig."
+            },
+            {
+              "typ": "latinum",
+              "lat": "Ubi eadem ratio, ibi idem ius.",
+              "de": "Wo derselbe Grund, dort dasselbe Recht.",
+              "stelle": "gemeinrechtliches Rechtssprichwort"
+            }
+          ]
+        },
+        {
+          "code": "A3",
+          "titel": "Extensive Auslegung und Analogie",
+          "anker": "§§ 6, 7 ABGB",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "ABGB",
+            "F. Bydlinski, Methodenlehre²"
+          ],
+          "test": "Abgrenzungstabelle, Beispiel, Feinheit",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Beide erweitern den Anwendungsbereich einer Norm. Sie unterscheiden sich allein danach, ob der mögliche Wortsinn überschritten wird ([[A1]])."
+            },
+            {
+              "typ": "schema",
+              "variante": "abgrenzung",
+              "titel": "Gegenüberstellung",
+              "links": "Extensive Auslegung",
+              "rechts": "Analogie",
+              "kriterien": [
+                {
+                  "kriterium": "Wortsinn",
+                  "links": "bleibt innerhalb des möglichen Wortsinns",
+                  "rechts": "überschreitet den möglichen Wortsinn"
+                },
+                {
+                  "kriterium": "Rechtsgrundlage",
+                  "links": "§ 6 ABGB",
+                  "rechts": "§ 7 ABGB"
+                },
+                {
+                  "kriterium": "Voraussetzung",
+                  "links": "auslegungsbedürftiger Begriff",
+                  "rechts": "planwidrige Lücke und Wertungsgleichheit"
+                },
+                {
+                  "kriterium": "Strafrecht, zulasten des Täters",
+                  "links": "zulässig",
+                  "rechts": "unzulässig (§ 1 StGB, Art 7 EMRK)"
+                },
+                {
+                  "kriterium": "Begründungslast",
+                  "links": "geringer",
+                  "rechts": "erhöht"
+                }
+              ]
+            },
+            {
+              "typ": "beispiel",
+              "sachverhalt": "Eine (gedachte) Norm knüpft an „Fahrzeuge“ an. Ist ein E-Scooter erfasst?",
+              "loesung": "Nach allgemeinem Sprachgebrauch ist ein E-Scooter ein Fahrzeug. Die Subsumtion bleibt im Wortsinn: extensive Auslegung, keine Analogie."
+            },
+            {
+              "typ": "feinheit",
+              "text": "Das Spiegelbild der Analogie ist die **teleologische Reduktion**: Eine Norm wird trotz ihres Wortlauts nicht angewendet, weil ihr Zweck den Fall nicht erfasst (verdeckte Lücke). Auch sie ist Rechtsfortbildung mit erhöhter Begründungslast."
+            }
+          ]
+        },
+        {
+          "code": "A4",
+          "titel": "Meilensteine des österreichischen Rechts",
+          "anker": "Art 22a B-VG",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "quellen": [
+            "ABGB",
+            "B-VG"
+          ],
+          "test": "Zeitleiste, Aktualisierung",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Die historische Auslegung fragt nach Entstehungszeit und Regelungsabsicht einer Norm. Ihre Bezugspunkte sind Kodifikationen und Verfassungsreformen."
+            },
+            {
+              "typ": "schema",
+              "variante": "zeitleiste",
+              "titel": "Zeitleiste",
+              "ereignisse": [
+                {
+                  "datum": "1811",
+                  "text": "ABGB kundgemacht (JGS 946/1811), in Kraft seit 1. Jänner 1812"
+                },
+                {
+                  "datum": "1920",
+                  "text": "Bundes-Verfassungsgesetz beschlossen am 1. Oktober, in Kraft am 10. November"
+                },
+                {
+                  "datum": "1929",
+                  "text": "B-VG-Novelle 1929: Stärkung des Bundespräsidenten"
+                },
+                {
+                  "datum": "1995",
+                  "text": "Beitritt zur Europäischen Union am 1. Jänner"
+                },
+                {
+                  "datum": "2014",
+                  "text": "Verwaltungsgerichtsbarkeits-Novelle 2012 wirksam: neun Landesverwaltungsgerichte, BVwG und BFG"
+                },
+                {
+                  "datum": "2025",
+                  "text": "Informationsfreiheit ersetzt die Amtsverschwiegenheit (1. September)"
+                }
+              ]
+            },
+            {
+              "typ": "aktualisierung",
+              "text": "Seit 1. September 2025 ist die Amtsverschwiegenheit aufgehoben. An ihre Stelle treten eine proaktive Informationspflicht und ein Recht auf Zugang zu Informationen (Art 22a B-VG, IFG). Ältere Lehrbuchauflagen beschreiben noch die frühere Rechtslage.",
+              "datum": "2025-09-01",
+              "quelle": "BGBl I 5/2024 (RIS)"
+            }
+          ]
+        },
+        {
+          "code": "A5",
+          "titel": "Stufenbau der Rechtsordnung",
+          "anker": "Art 44 Abs 3 B-VG",
+          "seite": "Referenz",
+          "relevanz": "auslassbar",
+          "quellen": [
+            "B-VG",
+            "Kelsen, Rechtslehre²",
+            "Kelsen, VVDStRL 5",
+            "Merkl, Prolegomena"
+          ],
+          "beleg_auslassbar": "Testfall: in der Referenz-Lehrveranstaltung als nicht prüfungsrelevant ausgewiesen",
+          "test": "freies SVG mit Stilklassen, Relevanz auslassbar mit Beleg, terraübergreifender Verweis",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Nach der Stufenbaulehre (Merkl, Kelsen) leitet jede Norm ihre Geltung aus einer höherrangigen ab. Höherrangiges Recht regelt die Erzeugung des niederrangigen und setzt sich im Konflikt durch."
+            },
+            {
+              "typ": "schema",
+              "variante": "svg",
+              "titel": "Stufenbau (vereinfacht)",
+              "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><polygon class=\"t-akzent\" points=\"160,10 240,10 256,50 144,50\"/><text class=\"t-text\" x=\"200\" y=\"35\" text-anchor=\"middle\">Baugesetze</text><polygon class=\"t-flaeche\" points=\"142,55 258,55 274,95 126,95\"/><text class=\"t-text\" x=\"200\" y=\"80\" text-anchor=\"middle\">Bundesverfassungsrecht</text><polygon class=\"t-flaeche\" points=\"124,100 276,100 292,140 108,140\"/><text class=\"t-text\" x=\"200\" y=\"125\" text-anchor=\"middle\">Gesetze</text><polygon class=\"t-flaeche\" points=\"106,145 294,145 310,185 90,185\"/><text class=\"t-text\" x=\"200\" y=\"170\" text-anchor=\"middle\">Verordnungen</text><polygon class=\"t-flaeche\" points=\"88,190 312,190 328,226 72,226\"/><text class=\"t-text\" x=\"200\" y=\"213\" text-anchor=\"middle\">Bescheide und Urteile</text><line class=\"t-linie\" x1=\"350\" y1=\"20\" x2=\"350\" y2=\"220\"/><text class=\"t-klein\" x=\"356\" y=\"30\">höher</text><text class=\"t-klein\" x=\"356\" y=\"222\">niedriger</text></svg>",
+              "hoehe_mm": 60,
+              "beschreibung": "Pyramide mit fünf Stufen von oben nach unten: Baugesetze, Bundesverfassungsrecht, Gesetze, Verordnungen, Bescheide und Urteile; Pfeil von höher zu niedriger."
+            },
+            {
+              "typ": "merke",
+              "text": "Die Änderung eines Baugesetzes ist eine Gesamtänderung der Bundesverfassung und bedarf einer Volksabstimmung (Art 44 Abs 3 B-VG)."
+            },
+            {
+              "typ": "feinheit",
+              "text": "Unionsrecht steht außerhalb dieser Pyramide: Es genießt Anwendungsvorrang, verdrängt widersprechendes nationales Recht also im Einzelfall, ohne es aufzuheben. Vertiefung in [[ADM:A4]]."
+            }
+          ]
+        },
+        {
+          "code": "A6",
+          "titel": "Methoden der Rechtsfindung",
+          "anker": "§§ 6, 7 ABGB",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "quellen": [
+            "ABGB",
+            "F. Bydlinski, Methodenlehre²"
+          ],
+          "test": "Organigramm Richtung unten (sechs Blätter, automatisch), Kantenlabel, betonte Knoten, Silbentrennung im Kasten",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Rechtsfindung umfasst die Auslegung des Gesetzes nach § 6 ABGB und, wo diese kein Ergebnis bringt, die Schließung einer Gesetzeslücke nach § 7 ABGB."
+            },
+            {
+              "typ": "schema",
+              "variante": "baum",
+              "titel": "Methoden der Rechtsfindung nach §§ 6, 7 ABGB",
+              "knoten": [
+                {
+                  "id": "r",
+                  "text": "Rechtsfindung"
+                },
+                {
+                  "id": "a",
+                  "text": "Auslegung",
+                  "eltern": "r",
+                  "label": "§ 6 ABGB",
+                  "art": "betont"
+                },
+                {
+                  "id": "l",
+                  "text": "Lückenfüllung",
+                  "eltern": "r",
+                  "label": "§ 7 ABGB",
+                  "art": "betont"
+                },
+                {
+                  "id": "a1",
+                  "text": "wörtliche Auslegung",
+                  "eltern": "a"
+                },
+                {
+                  "id": "a2",
+                  "text": "systematische Auslegung",
+                  "eltern": "a"
+                },
+                {
+                  "id": "a3",
+                  "text": "historische Auslegung",
+                  "eltern": "a"
+                },
+                {
+                  "id": "a4",
+                  "text": "objektiv-teleologische Auslegung",
+                  "eltern": "a"
+                },
+                {
+                  "id": "l1",
+                  "text": "Analogie",
+                  "eltern": "l"
+                },
+                {
+                  "id": "l2",
+                  "text": "natürliche Rechtsgrundsätze",
+                  "eltern": "l"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "text": "Lückenfüllung setzt voraus, dass die Auslegung kein Ergebnis bringt: Erst wenn sich ein Fall weder aus den Worten noch aus dem natürlichen Sinn des Gesetzes entscheiden lässt, greift § 7 ABGB."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "II",
+      "code": "B",
+      "name_lat": "Provincia Valoris",
+      "name_de": "Zeitwert des Geldes und Buchung",
+      "leitfrage": "Was ist eine künftige Zahlung heute wert, und wie schlägt sich ein Geschäftsfall in der Buchhaltung nieder?",
+      "kompakt": [
+        "Der Barwert diskontiert eine künftige Zahlung auf den heutigen Zeitpunkt.",
+        "Je höher Zinssatz und Laufzeit, desto niedriger der Barwert.",
+        "Der Endwert ist das Spiegelbild: Aufzinsung statt Abzinsung.",
+        "Jeder Geschäftsfall wird doppelt gebucht; Soll und Haben sind stets gleich hoch."
+      ],
+      "anker": [
+        "Gl. (1) und (2)",
+        "§ 1000 ABGB",
+        "§ 456 UGB",
+        "§ 10 UStG"
+      ],
+      "seiten": "Referenz",
+      "kacheln": [
+        {
+          "code": "B1",
+          "titel": "Barwert",
+          "anker": "Gl. (1)",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "Fisher, Interest"
+          ],
+          "test": "Formel, Rechenweg, Kurve mit zwei Reihen, vier gerahmte Bausteine (Obergrenze), Austriacum; Rechenprobe mit abweichender Quelle (automatische Quellenkritik), Kurvenmarkierung",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Der Barwert (present value) ist der heutige Wert einer künftigen Zahlung, ermittelt durch Abzinsung mit dem Kalkulationszinssatz."
+            },
+            {
+              "typ": "formel",
+              "tex": "PV = \\frac{C_n}{(1+i)^n}",
+              "nummer": "(1)",
+              "variablen": [
+                {
+                  "symbol": "PV",
+                  "bedeutung": "Barwert"
+                },
+                {
+                  "symbol": "C_n",
+                  "bedeutung": "Zahlung im Zeitpunkt n"
+                },
+                {
+                  "symbol": "i",
+                  "bedeutung": "Zinssatz je Periode, dezimal"
+                },
+                {
+                  "symbol": "n",
+                  "bedeutung": "Anzahl der Perioden"
+                }
+              ]
+            },
+            {
+              "typ": "rechenweg",
+              "aufgabe": "Welchen Barwert hat eine Zahlung von 10.000 € in drei Jahren bei 5 % jährlich?",
+              "schritte": [
+                {
+                  "text": "Aufzinsungsfaktor bilden",
+                  "tex": "q = 1 + i = 1{,}05"
+                },
+                {
+                  "text": "Faktor potenzieren",
+                  "tex": "q^3 = 1{,}05^3 = 1{,}157625"
+                },
+                {
+                  "text": "Zahlung durch den Faktor teilen",
+                  "tex": "PV = \\frac{10{.}000}{1{,}157625} = 8{.}638{,}38"
+                }
+              ],
+              "ergebnis": "8.638,38 €",
+              "probe": {
+                "werte": {
+                  "C": 10000,
+                  "i": "0.05",
+                  "n": 3
+                },
+                "rechnung": [
+                  {
+                    "name": "q",
+                    "ausdruck": "1 + i",
+                    "ergebnis": "1.05"
+                  },
+                  {
+                    "name": "f",
+                    "ausdruck": "q ** n",
+                    "ergebnis": "1.157625",
+                    "stellen": 6
+                  },
+                  {
+                    "name": "PV",
+                    "ausdruck": "C / f",
+                    "ergebnis": "8638.38"
+                  }
+                ],
+                "stellen": 2,
+                "quelle": {
+                  "kurz": "Online-Zinsrechner (Stand 2026)",
+                  "wert": "8638.37"
+                }
+              }
+            },
+            {
+              "typ": "schema",
+              "variante": "kurve",
+              "titel": "Barwert von 10.000 € nach Laufzeit",
+              "x": {
+                "label": "Laufzeit n",
+                "einheit": "Jahre"
+              },
+              "y": {
+                "label": "Barwert",
+                "einheit": "€"
+              },
+              "reihen": [
+                {
+                  "name": "i = 5 %",
+                  "punkte": [
+                    [
+                      0,
+                      10000.0
+                    ],
+                    [
+                      1,
+                      9523.81
+                    ],
+                    [
+                      2,
+                      9070.29
+                    ],
+                    [
+                      3,
+                      8638.38
+                    ],
+                    [
+                      4,
+                      8227.02
+                    ],
+                    [
+                      5,
+                      7835.26
+                    ],
+                    [
+                      6,
+                      7462.15
+                    ],
+                    [
+                      7,
+                      7106.81
+                    ],
+                    [
+                      8,
+                      6768.39
+                    ],
+                    [
+                      9,
+                      6446.09
+                    ],
+                    [
+                      10,
+                      6139.13
+                    ]
+                  ]
+                },
+                {
+                  "name": "i = 10 %",
+                  "punkte": [
+                    [
+                      0,
+                      10000.0
+                    ],
+                    [
+                      1,
+                      9090.91
+                    ],
+                    [
+                      2,
+                      8264.46
+                    ],
+                    [
+                      3,
+                      7513.15
+                    ],
+                    [
+                      4,
+                      6830.13
+                    ],
+                    [
+                      5,
+                      6209.21
+                    ],
+                    [
+                      6,
+                      5644.74
+                    ],
+                    [
+                      7,
+                      5131.58
+                    ],
+                    [
+                      8,
+                      4665.07
+                    ],
+                    [
+                      9,
+                      4240.98
+                    ],
+                    [
+                      10,
+                      3855.43
+                    ]
+                  ]
+                }
+              ],
+              "markierungen": [
+                {
+                  "x": 3,
+                  "y": 8638.38,
+                  "text": "Rechenbeispiel: 8.638,38 €"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "text": "Barwert und Zinssatz bewegen sich gegenläufig."
+            },
+            {
+              "typ": "klausurfalle",
+              "text": "Mit **einfacher** Verzinsung ergäbe sich 10.000 / (1 + 0,05 · 3) = 8.695,65 €. Der Barwert setzt Zinseszins voraus; die Differenz von 57,27 € ist ein typischer Fehler."
+            },
+            {
+              "typ": "austriacum",
+              "text": "Gesetzliche Zinsen betragen 4 % jährlich. Bei Zahlungsverzug zwischen Unternehmern aus unternehmensbezogenen Geschäften gelten 9,2 Prozentpunkte über dem Basiszinssatz, maßgeblich ist der Satz am ersten Kalendertag des Halbjahres. Ist der Schuldner für die Verzögerung nicht verantwortlich, bleibt es bei 4 %.",
+              "norm": "§ 1000 Abs 1 ABGB, § 456 UGB"
+            },
+            {
+              "typ": "latinum",
+              "lat": "Bis dat, qui cito dat.",
+              "de": "Doppelt gibt, wer schnell gibt.",
+              "stelle": "Sprichwort nach Publilius Syrus, Sententiae (inopi beneficium bis dat, qui dat celeriter)"
+            }
+          ],
+          "kernfakten": [
+            "Der **Barwert** ist der heutige Wert einer künftigen Zahlung.",
+            "Er **sinkt**, je höher der Zinssatz und je länger die Laufzeit ist."
+          ]
+        },
+        {
+          "code": "B2",
+          "titel": "Doppelte Buchführung: Wareneinkauf auf Ziel",
+          "anker": "§ 10 Abs 1 UStG",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "UStG"
+          ],
+          "test": "T-Konto mit Summenprobe",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Jeder Geschäftsfall berührt mindestens zwei Konten. Die Summe der Sollbuchungen entspricht stets der Summe der Habenbuchungen."
+            },
+            {
+              "typ": "schema",
+              "variante": "tkonto",
+              "titel": "Kauf von Waren um 1.000 € netto auf Ziel, 20 % Umsatzsteuer",
+              "buchungssatz": "Wareneinkauf 1.000 € und Vorsteuer 200 € an Lieferverbindlichkeiten 1.200 €",
+              "konten": [
+                {
+                  "name": "Wareneinkauf",
+                  "soll": [
+                    {
+                      "text": "Lieferverbindlichkeiten",
+                      "betrag": 1000
+                    }
+                  ],
+                  "haben": []
+                },
+                {
+                  "name": "Vorsteuer",
+                  "soll": [
+                    {
+                      "text": "Lieferverbindlichkeiten",
+                      "betrag": 200
+                    }
+                  ],
+                  "haben": []
+                },
+                {
+                  "name": "Lieferverbindlichkeiten",
+                  "soll": [],
+                  "haben": [
+                    {
+                      "text": "Wareneinkauf, Vorsteuer",
+                      "betrag": 1200
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "text": "Beim vorsteuerabzugsberechtigten Unternehmer ist die Vorsteuer eine Forderung gegenüber dem Finanzamt und kein Aufwand."
+            },
+            {
+              "typ": "latinum",
+              "lat": "Pecunia non olet.",
+              "de": "Geld stinkt nicht.",
+              "stelle": "nach Sueton, Divus Vespasianus 23"
+            }
+          ]
+        },
+        {
+          "code": "B3",
+          "titel": "Barwert und Endwert",
+          "anker": "Gl. (1), (2)",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "quellen": [
+            "Fisher, Interest"
+          ],
+          "test": "zweite Formelnummer, Abgrenzung mit Zahlen, Lücke",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Der Endwert (future value) ist der künftige Wert einer heutigen Zahlung, ermittelt durch Aufzinsung."
+            },
+            {
+              "typ": "formel",
+              "tex": "FV = C_0 \\cdot (1+i)^n",
+              "nummer": "(2)",
+              "variablen": [
+                {
+                  "symbol": "FV",
+                  "bedeutung": "Endwert"
+                },
+                {
+                  "symbol": "C_0",
+                  "bedeutung": "heutige Zahlung"
+                }
+              ]
+            },
+            {
+              "typ": "schema",
+              "variante": "abgrenzung",
+              "titel": "Gegenüberstellung",
+              "links": "Barwert",
+              "rechts": "Endwert",
+              "kriterien": [
+                {
+                  "kriterium": "Blickrichtung",
+                  "links": "von der Zukunft auf heute",
+                  "rechts": "von heute in die Zukunft"
+                },
+                {
+                  "kriterium": "Operation",
+                  "links": "Abzinsung (Division)",
+                  "rechts": "Aufzinsung (Multiplikation)"
+                },
+                {
+                  "kriterium": "10.000 €, 5 %, 3 Jahre",
+                  "links": "8.638,38 €",
+                  "rechts": "11.576,25 €"
+                },
+                {
+                  "kriterium": "Wirkung eines höheren Zinssatzes",
+                  "links": "Barwert sinkt",
+                  "rechts": "Endwert steigt"
+                }
+              ]
+            },
+            {
+              "typ": "luecke",
+              "text": "Stetige Verzinsung, PV = C · e^(−r · t), war in der Unterlage nicht enthalten und wurde sinngemäß ergänzt.",
+              "grund": "Folie fehlt in der Referenzunterlage (Testfall)"
+            }
+          ]
+        },
+        {
+          "code": "B4",
+          "titel": "Verzinsungsarten",
+          "anker": "Gl. (2)",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "quellen": [
+            "Fisher, Interest"
+          ],
+          "test": "Rechenprobe mit benannten Zwischenergebnissen und eigenen Stellen, Organigramm Richtung rechts (erzwungen), Knoten der Art neben, Kantenlabel im Kasten",
+          "bausteine": [
+            {
+              "typ": "definition",
+              "text": "Bei unterjähriger Verzinsung wird der Jahreszinssatz auf m Zinsperioden je Jahr aufgeteilt und jeweils am Periodenende kapitalisiert; der Endwert steigt mit der Zahl der Zinsperioden."
+            },
+            {
+              "typ": "rechenweg",
+              "aufgabe": "Welchen Endwert erreichen 10.000 € in drei Jahren bei 5 % nominal und monatlicher Verzinsung?",
+              "schritte": [
+                {
+                  "text": "Periodenzinssatz bilden",
+                  "tex": "\\frac{i}{m} = \\frac{0{,}05}{12} = 0{,}0041\\overline{6}"
+                },
+                {
+                  "text": "Zahl der Zinsperioden bestimmen",
+                  "tex": "n \\cdot m = 3 \\cdot 12 = 36"
+                },
+                {
+                  "text": "Aufzinsen",
+                  "tex": "FV = 10{.}000 \\cdot \\left(1 + \\tfrac{0{,}05}{12}\\right)^{36} = 11{.}614{,}72"
+                }
+              ],
+              "ergebnis": "11.614,72 € (bei jährlicher Verzinsung 11.576,25 €)",
+              "probe": {
+                "werte": {
+                  "C": 10000,
+                  "i": "0.05",
+                  "m": 12,
+                  "n": 3
+                },
+                "rechnung": [
+                  {
+                    "name": "j",
+                    "ausdruck": "i / m",
+                    "ergebnis": "0.0041667",
+                    "stellen": 7
+                  },
+                  {
+                    "name": "N",
+                    "ausdruck": "n · m",
+                    "ergebnis": 36,
+                    "stellen": 0
+                  },
+                  {
+                    "name": "FV",
+                    "ausdruck": "C · (1 + j) ^ N",
+                    "ergebnis": "11614.72"
+                  }
+                ]
+              }
+            },
+            {
+              "typ": "schema",
+              "variante": "baum",
+              "titel": "Arten der Verzinsung",
+              "richtung": "rechts",
+              "knoten": [
+                {
+                  "id": "v",
+                  "text": "Verzinsung"
+                },
+                {
+                  "id": "e",
+                  "text": "einfache Verzinsung: Zinsen nur auf das Kapital",
+                  "eltern": "v"
+                },
+                {
+                  "id": "z",
+                  "text": "Zinseszins: Zinsen auch auf Zinsen",
+                  "eltern": "v",
+                  "art": "betont"
+                },
+                {
+                  "id": "j",
+                  "text": "jährliche Verzinsung",
+                  "eltern": "z",
+                  "label": "m = 1"
+                },
+                {
+                  "id": "u",
+                  "text": "unterjährige Verzinsung",
+                  "eltern": "z",
+                  "label": "m > 1"
+                },
+                {
+                  "id": "s",
+                  "text": "stetige Verzinsung",
+                  "eltern": "u",
+                  "label": "m → ∞",
+                  "art": "neben"
+                }
+              ]
+            },
+            {
+              "typ": "schema",
+              "variante": "tabelle",
+              "titel": "Verzinsungsarten im Vergleich",
+              "art": "vergleich",
+              "spalten": [
+                "begriff",
+                "text",
+                "zahl"
+              ],
+              "kopf": [
+                "Verzinsungsart",
+                "Zinsen auf",
+                "Endwert von 10.000 € nach 3 Jahren bei 5 %"
+              ],
+              "zeilen": [
+                [
+                  "einfache Verzinsung",
+                  "nur das Anfangskapital",
+                  "11.500,00 €"
+                ],
+                [
+                  "Zinseszins, jährlich",
+                  "Kapital und bisherige Zinsen",
+                  "11.576,25 €"
+                ],
+                [
+                  "Zinseszins, monatlich",
+                  "Kapital und bisherige Zinsen, zwölfmal im Jahr",
+                  "11.614,72 €"
+                ]
+              ],
+              "aussage": "Je öfter Zinsen kapitalisiert werden, desto höher der Endwert; nach drei Jahren liegt die monatliche Verzinsung 114,72 € über der einfachen."
+            },
+            {
+              "typ": "merke",
+              "text": "Je häufiger kapitalisiert wird, desto höher der Endwert; die Obergrenze bildet die stetige Verzinsung, siehe [[B3]]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "III",
+      "code": "L",
+      "name_lat": "Repetitorium",
+      "name_de": "Prüfungsroute, Fallmatrix und Siglen",
+      "leitfrage": "Wie bringe ich den Stoff in der Prüfung sicher zur Anwendung?",
+      "kompakt": [
+        "Methodenfragen werden entlang der Prüfungsroute gelöst.",
+        "Die Fallmatrix zeigt alle Methoden auf einen Blick."
+      ],
+      "anker": [
+        "§§ 6, 7 ABGB"
+      ],
+      "kacheln": [
+        {
+          "code": "L1",
+          "titel": "Prüfungsroute Methodenlehre",
+          "anker": "§§ 6, 7 ABGB",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "ABGB",
+            "GKPS"
+          ],
+          "test": "Kern als nummerierte Route, Verweis in Fließtext",
+          "bausteine": [
+            {
+              "typ": "kern",
+              "titel": "Route",
+              "punkte": [
+                "Norm identifizieren und Tatbestand in Merkmale zerlegen",
+                "Wortlaut ermitteln (grammatikalisch)",
+                "Zusammenhang prüfen (systematisch)",
+                "Entstehung und Zweck heranziehen (historisch, teleologisch)",
+                "Wortsinn überschritten? Dann Lücke und Planwidrigkeit prüfen ([[A2]])",
+                "Ergebnis subsumieren und begründen"
+              ]
+            },
+            {
+              "typ": "schema",
+              "variante": "tabelle",
+              "titel": "Auslegungsmethoden im Überblick",
+              "art": "uebersicht",
+              "spalten": [
+                "begriff",
+                "text",
+                "stichworte"
+              ],
+              "kopf": [
+                "Methode",
+                "Leitfrage",
+                "Anknüpfung in § 6 ABGB"
+              ],
+              "zeilen": [
+                [
+                  "Grammatikalische Auslegung",
+                  "Was bedeuten die Worte nach allgemeinem und juristischem Sprachgebrauch?",
+                  "„Bedeutung der Worte“"
+                ],
+                [
+                  "Systematische Auslegung",
+                  "Welchen Sinn ergibt der Zusammenhang mit anderen Normen?",
+                  "„in ihrem Zusammenhange“"
+                ],
+                [
+                  "Historische Auslegung",
+                  "Was wollte der historische Gesetzgeber, belegt durch die Materialien?",
+                  "„Absicht des Gesetzgebers“"
+                ],
+                [
+                  "Teleologische Auslegung",
+                  "Welchen Zweck verfolgt die Norm, objektiv verstanden?",
+                  "„Absicht des Gesetzgebers“, objektiv gelesen"
+                ]
+              ],
+              "aussage": "Alle vier Methoden knüpfen am Wortlaut des § 6 ABGB an; die teleologische fragt nach dem objektiven Zweck der Norm."
+            },
+            {
+              "typ": "merke",
+              "text": "Das Ergebnis allein überzeugt nicht; der Weg dorthin muss begründet sein."
+            }
+          ]
+        },
+        {
+          "code": "L2",
+          "titel": "Fallmatrix der Methoden",
+          "anker": "§§ 6, 7 ABGB",
+          "seite": "Referenz",
+          "relevanz": "kern",
+          "quellen": [
+            "F. Bydlinski, Methodenlehre²"
+          ],
+          "test": "breite Tabelle mit sieben Spalten: Querformatseite",
+          "bausteine": [
+            {
+              "typ": "schema",
+              "variante": "tabelle",
+              "titel": "Methoden im Vergleich",
+              "breit": true,
+              "kopf": [
+                "Methode",
+                "Leitfrage",
+                "Mittel",
+                "Grenze",
+                "Grundlage",
+                "Typischer Fehler",
+                "Terminus"
+              ],
+              "zeilen": [
+                [
+                  "Grammatikalisch",
+                  "Was bedeuten die Worte?",
+                  "allgemeiner und juristischer Sprachgebrauch, Legaldefinitionen",
+                  "möglicher Wortsinn",
+                  "§ 6 ABGB",
+                  "Wortlaut ohne Zusammenhang für eindeutig halten",
+                  "verba legis"
+                ],
+                [
+                  "Systematisch",
+                  "Was sagen Stellung und Nachbarnormen?",
+                  "Aufbau des Gesetzes, Stufenbau, verfassungskonforme Auslegung",
+                  "möglicher Wortsinn",
+                  "§ 6 ABGB",
+                  "Normhierarchie übersehen",
+                  "argumentum a rubrica"
+                ],
+                [
+                  "Historisch",
+                  "Was wollte der Gesetzgeber?",
+                  "Gesetzesmaterialien (ErläutRV, AB)",
+                  "Materialien im eindeutigen Widerspruch zum Wortlaut sind bedeutungslos (VwGH 23.2.2001, 98/06/0240)",
+                  "§ 6 ABGB",
+                  "Materialien über den Wortlaut stellen",
+                  "mens legislatoris"
+                ],
+                [
+                  "Teleologisch",
+                  "Welchen Zweck verfolgt die Norm?",
+                  "ratio legis, Wertungen der Rechtsordnung",
+                  "möglicher Wortsinn",
+                  "§ 6 ABGB",
+                  "eigenen Zweck unterschieben",
+                  "ratio legis"
+                ],
+                [
+                  "Analogie",
+                  "Ist eine planwidrige Lücke zu schließen?",
+                  "ähnliche Normen, Rechtsgrundgedanken",
+                  "Analogieverbot zulasten im Strafrecht",
+                  "§ 7 ABGB",
+                  "Planwidrigkeit nicht begründen",
+                  "argumentum per analogiam"
+                ],
+                [
+                  "Teleologische Reduktion",
+                  "Erfasst der Wortlaut zu viel?",
+                  "Normzweck",
+                  "erhöhte Begründungslast",
+                  "Rechtsfortbildung, von Lehre und Rsp anerkannt",
+                  "mit restriktiver Auslegung verwechseln",
+                  "cessante ratione legis cessat lex ipsa"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "code": "L3",
+          "titel": "Siglen wichtiger Rechtsvorschriften",
+          "anker": "RIS",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "quellen": [
+            "RIS"
+          ],
+          "test": "überhohe Tabelle: Teilung nur zwischen Zeilen, Kopfzeile wiederholt, Vermerk Fortsetzung",
+          "bausteine": [
+            {
+              "typ": "schema",
+              "variante": "tabelle",
+              "titel": "Siglenverzeichnis",
+              "kopf": [
+                "Sigle",
+                "Bezeichnung",
+                "Rechtsgebiet"
+              ],
+              "zeilen": [
+                [
+                  "ABGB",
+                  "Allgemeines bürgerliches Gesetzbuch",
+                  "Zivilrecht"
+                ],
+                [
+                  "AEUV",
+                  "Vertrag über die Arbeitsweise der Europäischen Union",
+                  "Unionsrecht"
+                ],
+                [
+                  "AktG",
+                  "Aktiengesetz",
+                  "Gesellschaftsrecht"
+                ],
+                [
+                  "AngG",
+                  "Angestelltengesetz",
+                  "Arbeitsrecht"
+                ],
+                [
+                  "ArbVG",
+                  "Arbeitsverfassungsgesetz",
+                  "Arbeitsrecht"
+                ],
+                [
+                  "ASVG",
+                  "Allgemeines Sozialversicherungsgesetz",
+                  "Sozialrecht"
+                ],
+                [
+                  "AußStrG",
+                  "Außerstreitgesetz",
+                  "Verfahrensrecht"
+                ],
+                [
+                  "AVG",
+                  "Allgemeines Verwaltungsverfahrensgesetz 1991",
+                  "Verwaltungsverfahren"
+                ],
+                [
+                  "BAO",
+                  "Bundesabgabenordnung",
+                  "Abgabenverfahren"
+                ],
+                [
+                  "B-VG",
+                  "Bundes-Verfassungsgesetz",
+                  "Verfassungsrecht"
+                ],
+                [
+                  "DSG",
+                  "Datenschutzgesetz",
+                  "Datenschutzrecht"
+                ],
+                [
+                  "EheG",
+                  "Ehegesetz",
+                  "Familienrecht"
+                ],
+                [
+                  "EMRK",
+                  "Konvention zum Schutze der Menschenrechte und Grundfreiheiten",
+                  "Grundrechte"
+                ],
+                [
+                  "EO",
+                  "Exekutionsordnung",
+                  "Verfahrensrecht"
+                ],
+                [
+                  "EPG",
+                  "Eingetragene Partnerschaft-Gesetz",
+                  "Familienrecht"
+                ],
+                [
+                  "EStG",
+                  "Einkommensteuergesetz 1988",
+                  "Steuerrecht"
+                ],
+                [
+                  "EUV",
+                  "Vertrag über die Europäische Union",
+                  "Unionsrecht"
+                ],
+                [
+                  "FinStrG",
+                  "Finanzstrafgesetz",
+                  "Finanzstrafrecht"
+                ],
+                [
+                  "GewO",
+                  "Gewerbeordnung 1994",
+                  "Wirtschaftsverwaltungsrecht"
+                ],
+                [
+                  "GmbHG",
+                  "Gesetz über Gesellschaften mit beschränkter Haftung",
+                  "Gesellschaftsrecht"
+                ],
+                [
+                  "GRC",
+                  "Charta der Grundrechte der Europäischen Union",
+                  "Grundrechte"
+                ],
+                [
+                  "IFG",
+                  "Informationsfreiheitsgesetz",
+                  "Verwaltungsrecht"
+                ],
+                [
+                  "IO",
+                  "Insolvenzordnung",
+                  "Insolvenzrecht"
+                ],
+                [
+                  "JN",
+                  "Jurisdiktionsnorm",
+                  "Verfahrensrecht"
+                ],
+                [
+                  "KSchG",
+                  "Konsumentenschutzgesetz",
+                  "Zivilrecht"
+                ],
+                [
+                  "KStG",
+                  "Körperschaftsteuergesetz 1988",
+                  "Steuerrecht"
+                ],
+                [
+                  "MRG",
+                  "Mietrechtsgesetz",
+                  "Zivilrecht"
+                ],
+                [
+                  "StGB",
+                  "Strafgesetzbuch",
+                  "Strafrecht"
+                ],
+                [
+                  "StGG",
+                  "Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger",
+                  "Grundrechte"
+                ],
+                [
+                  "StPO",
+                  "Strafprozessordnung 1975",
+                  "Strafverfahrensrecht"
+                ],
+                [
+                  "UGB",
+                  "Unternehmensgesetzbuch",
+                  "Unternehmensrecht"
+                ],
+                [
+                  "UrhG",
+                  "Urheberrechtsgesetz",
+                  "Immaterialgüterrecht"
+                ],
+                [
+                  "UStG",
+                  "Umsatzsteuergesetz 1994",
+                  "Steuerrecht"
+                ],
+                [
+                  "UWG",
+                  "Bundesgesetz gegen den unlauteren Wettbewerb 1984",
+                  "Wettbewerbsrecht"
+                ],
+                [
+                  "VerG",
+                  "Vereinsgesetz 2002",
+                  "Vereinsrecht"
+                ],
+                [
+                  "VfGG",
+                  "Verfassungsgerichtshofgesetz 1953",
+                  "Verfassungsrecht"
+                ],
+                [
+                  "VStG",
+                  "Verwaltungsstrafgesetz 1991",
+                  "Verwaltungsstrafrecht"
+                ],
+                [
+                  "VwGG",
+                  "Verwaltungsgerichtshofgesetz 1985",
+                  "Verwaltungsgerichtsbarkeit"
+                ],
+                [
+                  "VwGVG",
+                  "Verwaltungsgerichtsverfahrensgesetz",
+                  "Verwaltungsgerichtsbarkeit"
+                ],
+                [
+                  "WEG",
+                  "Wohnungseigentumsgesetz 2002",
+                  "Zivilrecht"
+                ],
+                [
+                  "ZPO",
+                  "Zivilprozessordnung",
+                  "Zivilverfahrensrecht"
+                ]
+              ],
+              "spalten": [
+                "begriff",
+                "text",
+                "stichworte"
+              ],
+              "aussage": "Die Siglen sind nach Rechtsgebieten gemischt und alphabetisch geordnet; das Rechtsgebiet ordnet jede Vorschrift ein."
+            }
+          ]
+        },
+        {
+          "code": "L4",
+          "titel": "Prüfbild: Rasterabbildung",
+          "anker": "Prüfbild",
+          "seite": "Referenz",
+          "relevanz": "vertiefung",
+          "test": "Rasterbild eingebettet (data-URI, JPEG), Breite 80 %, Bildnachweis, Abbildungsverzeichnis, Bild im PDF",
+          "bausteine": [
+            {
+              "typ": "schema",
+              "variante": "bild",
+              "titel": "Waage als Sinnbild der Gerechtigkeit (Prüfbild)",
+              "daten": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wgARCAL4BwgDASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAEGBwUEAwL/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAgMEAQUG/9oADAMBAAIQAxAAAAHVxTMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgSgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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FtcC2uBh0mSvUuKugtrgW1wLa4FtcC2uBbXAtrgW1wDSZdf1zDpI1+u1cSSk0P8AXGl5FVF5Ei8iReRIvIkXkSLyJF5Ei8iReRIvIkXkSLyJF5Ei8iReRIvIkXkSLyJF5Ei8iQ4+mlE/98//xAA5EAABAgEJBAgHAQADAQEAAAACAAEDESExMjM0UJGhEiAicRMUQEFgYXKBBCMwQlFwsRBSYpKgwP/aAAgBAQAGPwL/APAg8cRmVom2IjT/ALdld5GThBfZH8qV3lf/AGSI+2KYweVn/bfQg/C1O9sk/wAt/wBtGf4ZO70vvg7vPR+2T+gXq/TlOOmEks30Bmkd58dp8NPEiPILKSHC22/Ku+qu+qkFujUu064vmN5q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76ojYJJVVVVVVVVVM7ipOr6q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76q76qQW6NS7Tri+Y3mrvqrvquODI3NdJCKVvCsOG1Uqf9b9BNvnC+2SXwq8Ogu51svBd/NlYHkmfoDyUjtJ/kyl6A8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lYHkrA8lK8E2ZvLc2ghETflmVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeSsDyVgeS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IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444477777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777773uHP7777777777777777777777777777777777777777777777777777774IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJMEEasIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIUoIIIIIIIIIIIIIIIIIIIIIIIIIIIIKEEEGMIIIIIIIIIIIIIIIIIIIIIIIIIIIIIUoIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIKDUCHHHHHHHHHHHHHHHHHHHHHHHHHHHHHGIABLHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUCHKkIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIKKI6PDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAkFHDDDDDDDDDDDDDDDDDDDDDDDDDDDDCI6PIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJADwIIIIIIIIIIIIIIIIIIIIIIIIIIIIIKoEAIIIIIIIIIIIIIIIIIIIIIIIIIIIIJADwIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIILwLWgIIIIIIIIIIIIIIIIIIIIIIIIIIIIKAEoIIIIIIIIIIIIIIIIIIIIIIIIIIIILwLWgIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIITEIJUgIIIIIIIIIIIIIIIIIIIIIIIIIIIIMGgIIIIIIIIIIIIIIIIIIIIIIIIIIIITEIJUgIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIBsIIIMIIIIIIIIIIIIIIIIIIIIIIIIIIIIIAEkIIIIIIIIIIIIIIIIIIIIIIIIIIIBsIIIMIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIYMIIILWEIIIIIIIIIIIIIIIIIIIIIIIIIIIEGoIIIIIIIIIIIIIIIIIIIIIIIIIIIYMIIILWEIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJDkIIIIIDsIIIIIIIIIIIIIIIIIIIIIIIIIIIgEMIIIIIIIIIIIIIIIIIIIIIIIIIJDkIIIIIDsIIIIIIIIIIIIIIIIIIII4444444444444444445Mw4444458w44444444444444444444444446EEY44444444444444444444444445Mw4444458w4444444444444444447777777777777777777y/77777767zb7777777777777777777777774gF37777777777777777777777777y/wC++++++u82+++++++++++++++++++++++++++++++++++6we++++++++qx+++++++++++++++++++++++++BB8++++++++++++++++++++++++6we++++++++qx++++++++++++++++++yyyyyyyyyyyyyyyyyxTyyyyyyyyyyE5yyyyyyyyyyyyyyyyyyyyyyyyCB5yyyyyyyyyyyyyyyyyyyyyyyyxTyyyyyyyyyyE5yyyyyyyyyyyyyyyyy++++++++++++++++5U+++++++++++tU++++++++++++++++++++++++rB8+++++++++++++++++++++++5U+++++++++++tU+++++++++++++++++++++++++++++++++4d++++++++++++93+++++++++++++++++++++++hB3+++++++++++++++++++++++4d++++++++++++93+++++++++++++++++++++++++++++++7V+++++++++++++uU2++++++++++++++++++++++rB8++++++++++++++++++++++7V+++++++++++++uU2+++++++++++++++CCCCCCCCCCCCCCG4iCCCCCCCCCCCCCCAvCCCCCCCCCCCCCCCCCCCCCGDBECCCCCCCCCCCCCCCCCCCCCG4iCCCCCCCCCCCCCCAvCCCCCCCCCCCCCCCCCCCCCCCCCCCCCTQCCCCCCCCCCCCCCCCzACCCCCCCCCCCCCCCCCCCCUhBHCCCCCCCCCCCCCCCCCCCCCTQCCCCCCCCCCCCCCCCzACCCCCCCCCCCCCCCCCCCCCCCCBDDD0DDDDDDDDDDDDDDDDDUqDDCCCCCCCCCCCCCCCCCCUBBXCCCCCCCCCCCCCCCCCBDDD0DDDDDDDDDDDDDDDDDUqDDCCCCCCCCCCCCCCCCCCCCCCBUzzzzzzzzzzzzzzzzzzzzzzzzbCCCCCCCCCCCCCCCCCRBBACCCCCCCCCCCCCCCCCBUzzzzzzzzzzzzzzzzzzzzzzzzbCCCCCCCCCCCCCCCCCCCCCC3IBBBBBBBBBBBBBBBBBBBBBBciCCCCCCCCCCCCCCCCCABBDCCCCCCCCCCCCCCCCCC3IBBBBBBBBBBBBBBBBBBBBBBciCCCCCCCCCCCCCCCCCCCCCCChHBBBBBBBBBBBBBBBBBBBFKjCCCCCCCCCCCCCCCCCCDBBACCCCCCCCCCCCCCCCCCChHBBBBBBBBBBBBBBBBBBBFKjCCCCCCCCCCCCCCCCCCCCCCCCCDVDJBBBBBBBBBBBBBBEVTCCCCCCCCCCCCCCCCCCCCABBBCCCCCCCCCCCCCCCCCCCCDVDJBBBBBBBBBBBBBBEVTCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAnHJJCJBBBHOBZDDCCCCCCCCCCCCCCCCCCCCCCVBBECCCCCCCCCCCCCCCCCCCCCCCAnHJJCJBBBHOBZDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCizwwACCCCCCCCCCCCCCCCCCCCCCCCCCCCUBBVCCCCCCCCCCCCCCCCCCCCCCCCCCCCizwwACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCXBBUCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOeBBVOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO++++++++++++++++++++++++++++++++++++++++++++++++++++++9BBS++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++BBX+++++++++++++++++++++++++++++++++++++++++++++++++++++++yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBVyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy+++++++++++++++++++++++++++++++++++++++++++++6/8888888/BBH888888881+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++8hBBBBBBBBBBBBBBBBBBBD+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++oCBBBBBBBBBBBBBBBBBBBX++++++++++++++++++++++++++++++++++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jFIN1Kh7sSSJIklyXpzrgIN8V4L4lRYw1apNaP07ioxqJanCReUPrefFpLtzOAESSjq6JHNytp7jiMeiT+NXLoJU5lBA0mUWlSa/sgmpqaaXPdMYpBupUPdiSRJEkuS+Q45dBqnIoIG0htjrTV9ThmeSrwL47mWfsLrfgnH9RNbCth+qOI25mIzc7iYbL4l1R9WMzcfVG42mqcKlTm+rGmkjUncxJv71DbS7IZXCaUr5GdrO2prtoNFNyNp7iiIeiT1L7D+H8W37+pRy6DVORQQNpDbHWmr6nDM8lXgXx3Ms/YXW/BOP6ia2FbD9UcRtzMRm53Ew2XxLqj6sZm4+qNxtNU4VKnN9WNNJGpO5iTf3qG2l2QyuE0pXyM7WdtTXbQaKbkbT3FEQ9EnydHLoNUxc4jbkIzHzHzHzHzHx1dbrSSpi4oiHok9Z+w/h/Ft+/rMcug1TFziNuQjMfMfMfMfMfHV1utJKmLiiIeiT/jH2H8P4tv3/AOt/Yfw/i2/f/raLoc6tG1wfxKihxq0bT0fzdSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpTf9vi+4/lFKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSl+bt/2+L7j+V/1vf8Ab4vuP5X/AFt0FWR863r+PiVs1R5KXT/rf2H8v4th2/639h/L+LYdv+t/Yfy/i2Hb5upSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUo7IKhzfHT4nVnuRIilKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpS/N287fFs/X/pLaRtkkubGRZxkrjs5zNpjaY2mNpjaY2mNpjaY2mNpjaY2mNpjaY2mNpjknkZYvi7duWSZtMbTG0xtMbTG0xtMbTG0xtMbTG0xtMbTG0xtMKWeG1afViqq7g06v+bvH1JdY+Fcu/sNtm2bb5v0jg6hn3nH270fTr/zfedvStn6/wDN9UCRtODWjW+vpSVpBLwS/wCbpacInF6p9S9J1WpJ27+TODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODODOCpu8Qy9hgab7qW938uUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpSlKUpf/AKo//9k=",
+              "beschreibung": "Stilisierte Balkenwaage mit zwei gleich hoch stehenden Schalen vor hellem Grund.",
+              "quelle": "Eigene Darstellung, erzeugt für das Referenzwerk",
+              "lizenz": "eigenes Werk",
+              "breite": 80
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selbsttest": [
+    {
+      "frage": "Wo verläuft die Grenze zwischen Auslegung und Analogie?",
+      "antwort": "Am möglichen Wortsinn der Norm.",
+      "kachel": "A1"
+    },
+    {
+      "frage": "Ist Analogie im Strafrecht ausnahmslos verboten?",
+      "antwort": "Nein, nur zulasten des Täters (§ 1 StGB, Art 7 EMRK).",
+      "kachel": "A2"
+    },
+    {
+      "frage": "Wie verändert sich der Barwert, wenn der Zinssatz steigt?",
+      "antwort": "Er sinkt.",
+      "kachel": "B1"
+    },
+    {
+      "frage": "Welche Verzugszinsen gelten zwischen Unternehmern, wenn der Schuldner für die Verzögerung nicht verantwortlich ist?",
+      "antwort": "4 % jährlich; der erhöhte Satz setzt Verantwortlichkeit voraus (§ 456 UGB).",
+      "kachel": "B1"
+    },
+    {
+      "frage": "Wie lautet der Buchungssatz für Waren um 1.000 € netto auf Ziel bei 20 % Umsatzsteuer?",
+      "antwort": "Wareneinkauf 1.000 € und Vorsteuer 200 € an Lieferverbindlichkeiten 1.200 €.",
+      "kachel": "B2"
+    }
+  ],
+  "lexicon": [
+    {
+      "begriff": "ratio legis",
+      "bedeutung": "Zweck und Grundgedanke einer Norm",
+      "kachel": "A1"
+    },
+    {
+      "begriff": "mens legislatoris",
+      "bedeutung": "Wille des historischen Gesetzgebers",
+      "kachel": "A1"
+    },
+    {
+      "begriff": "argumentum e contrario",
+      "bedeutung": "Umkehrschluss: die Rechtsfolge gilt nur für den geregelten Fall",
+      "kachel": "A2"
+    },
+    {
+      "begriff": "in malam partem",
+      "bedeutung": "zulasten des Betroffenen",
+      "kachel": "A2"
+    },
+    {
+      "begriff": "in bonam partem",
+      "bedeutung": "zugunsten des Betroffenen",
+      "kachel": "A2"
+    },
+    {
+      "begriff": "present value",
+      "bedeutung": "Barwert",
+      "kachel": "B1",
+      "sprache": "en"
+    }
+  ],
+  "quellenkritik": [
+    {
+      "quelle": "Online-Zinsrechner (Stand 2026)",
+      "befund": "§ 1000 ABGB sehe 4 Prozentpunkte über dem Basiszinssatz vor.",
+      "richtig": "§ 1000 Abs 1 ABGB bestimmt einen festen Satz von 4 % jährlich; nur § 456 UGB knüpft an den Basiszinssatz an.",
+      "kachel": "B1"
+    },
+    {
+      "quelle": "verbreitete Kurzformel in Lernunterlagen",
+      "befund": "„Im Strafrecht ist Analogie verboten.“",
+      "richtig": "Verboten ist nur Analogie zulasten des Täters; zu seinen Gunsten ist sie nach hM zulässig.",
+      "kachel": "A2"
+    }
+  ],
+  "aenderungen": [
+    {
+      "version": "0.2",
+      "datum": "2026-10-16",
+      "text": "Erstfassung des Referenzwerks"
+    },
+    {
+      "version": "0.3",
+      "datum": "2026-10-28",
+      "text": "Kit 3.5: Organigramme (A6, B4), Rasterbild (L4), Rechenprobe mit und ohne Quellenabweichung (B1, B4), Kurvenmarkierung (B1)"
+    },
+    {
+      "version": "0.4",
+      "datum": "2026-11-04",
+      "text": "Kit 3.7: Kernfakten und Merkhilfe (A1), Kernfakten (B1), gestürzte Vergleichstabelle mit Zahlenzeile (B4), Übersichtstabelle (L1), Spaltenrollen und Aussage (L3)"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# BSC-Kit · Automatische Prüfung
+# Jeder Upload (Push) und jeder Pull Request startet beide Testreihen (Validator und Werkzeuge; Buchsatz in Chromium).
+# Release auf zwei Wegen, beide nur nach grünen Testreihen:
+#   1. Actions → Prüfung → „Run workflow“ (ohne Kommandozeile): Tag v<VERSION> und Release entstehen hier.
+#   2. Tag v*.*.* pushen: muss mit der Datei VERSION übereinstimmen.
+# Beschreibung des Release = Abschnitt der Version aus der README. Die Versionswarnung
+# des Kits liest ausschließlich Releases; ein roter Stand bleibt für Werke unsichtbar.
+name: Prüfung
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  testreihe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v6
+        with: { node-version: "24" }
+      - name: Abhängigkeiten
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils fonts-dejavu-core
+          pip install -q -r requirements.txt
+          npm ci --no-audit --no-fund
+          python -m playwright install --with-deps chromium
+      - name: Testreihe (Validator, Umsetzer, Anki, Werkzeuge)
+        run: python tests/run_tests.py
+      - name: Testreihe Buchsatz (Paged.js in Chromium)
+        run: python tests/buch_test.py
+      - name: Referenzwerke setzen
+        run: |
+          python validate.py referenzwerk.json --streng
+          python validate.py referenz_historica.json --streng
+          python anki.py referenz_historica.json --aus /tmp/bsc-pruefung
+          python skript.py referenzwerk.json --aus /tmp/bsc-pruefung
+          python skript.py referenz_historica.json --aus /tmp/bsc-pruefung
+      - name: Tag gegen VERSION prüfen
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          test "${GITHUB_REF_NAME}" = "v$(cat VERSION)" || { echo "Tag ${GITHUB_REF_NAME} passt nicht zu VERSION $(cat VERSION)"; exit 1; }
+  release:
+    needs: testreihe
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Version und Beschreibung
+        run: |
+          echo "TAG=v$(cat VERSION)" >> "$GITHUB_ENV"
+          awk -v v="**$(cat VERSION)**" 'index($0, v) == 1 {an = 1; next} an && /^\*\*[0-9]/ {exit} an' README.md > notizen.md
+          echo "" >> notizen.md; echo "Testreihen grün." >> notizen.md
+      - name: Rückfallebene als ZIP bauen
+        run: |
+          mkdir -p "dist/bsc-kit-$(cat VERSION)" && git archive HEAD | tar -x -C "dist/bsc-kit-$(cat VERSION)"
+          cd dist && zip -qr "bsc-kit-${TAG}.zip" "bsc-kit-$(cat ../VERSION)"
+      - name: Release anlegen oder ergänzen
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "dist/bsc-kit-${TAG}.zip" --clobber
+            gh release edit "$TAG" --notes-file notizen.md
+          else
+            gh release create "$TAG" "dist/bsc-kit-${TAG}.zip" --target "$GITHUB_SHA" --title "BSC-Kit ${TAG}" --notes-file notizen.md
+          fi
